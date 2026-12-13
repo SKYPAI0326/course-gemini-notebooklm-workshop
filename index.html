@@ -18,19 +18,19 @@
 <link rel="canonical" href="https://skypai0326.github.io/course-gemini-notebooklm-workshop/index.html">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-main:#5a7a5a;--radius:4px;--radius-sm:3px}
+:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#245e8c;--radius:4px;--radius-sm:3px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);min-height:100vh;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%;line-height:1.8}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
 .logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
 .topbar-divider{width:1px;height:18px;background:var(--c-border)}
 .topbar-sub{font-size:.8rem;color:var(--c-muted)}
 .spacer{flex:1}
 .topbar-search{font-size:.78rem;color:var(--c-muted);text-decoration:none;border:1px solid var(--c-border);background:var(--c-card);padding:5px 14px;border-radius:var(--radius);display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s;margin-right:8px}.topbar-search:hover{color:var(--c-text);border-color:var(--c-text)}
-.topbar-tag{font-size:.75rem;color:var(--c-main);border:1px solid rgba(90,122,90,.35);background:rgba(90,122,90,.06);padding:3px 12px;border-radius:99px;font-weight:500}
+.topbar-tag{font-size:.75rem;color:var(--c-main);border:1px solid rgba(36,94,140,.35);background:rgba(36,94,140,.06);padding:3px 12px;border-radius:99px;font-weight:500}
 .hero{padding:72px 48px 48px;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:4px}.back-link:hover{color:var(--c-main)}
 .hero-eyebrow{font-size:.75rem;color:var(--c-main);letter-spacing:2px;text-transform:uppercase;font-weight:500}
@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .intro-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;margin-bottom:10px;color:var(--c-text)}
 .intro-desc{font-size:.85rem;color:var(--c-muted);line-height:1.85}
 .intro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.intro-tag{font-size:.73rem;color:var(--c-main);background:rgba(90,122,90,.07);border:1px solid rgba(90,122,90,.25);padding:3px 10px;border-radius:99px}
+.intro-tag{font-size:.73rem;color:var(--c-main);background:rgba(36,94,140,.07);border:1px solid rgba(36,94,140,.25);padding:3px 10px;border-radius:99px}
 .prereq-box{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 22px;margin-bottom:36px}
 .prereq-title{font-size:.78rem;color:var(--c-muted);letter-spacing:.1em;font-weight:500;margin-bottom:10px;text-transform:uppercase}
 .prereq-list{display:flex;flex-direction:column;gap:6px}
@@ -68,19 +68,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .lesson-card:not(.locked):hover{transform:translateX(4px)}
 .lesson-card.locked{opacity:.5;cursor:not-allowed;pointer-events:none}
 .lesson-band{width:4px;align-self:stretch;flex-shrink:0}
-.band-0{background:#8a6a4a}
-.band-1{background:#b5703a}
-.band-2{background:#5a7a5a}
-.band-3{background:#c9963a}
-.band-4{background:#5a7a5a}
-.band-5{background:#6b7fa3}
+.band-0{background:#1b4a70}
+.band-1{background:#245e8c}
+.band-2{background:#245e8c}
+.band-3{background:#245e8c}
+.band-4{background:#245e8c}
+.band-5{background:#245e8c}
 .lesson-body{padding:16px 20px;flex:1;display:flex;align-items:center;gap:16px}
 .lesson-num{font-size:.7rem;color:var(--c-muted);white-space:nowrap;letter-spacing:.5px}
 .lesson-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;flex:1;line-height:1.4}
 .lesson-meta{font-size:.72rem;color:var(--c-muted);white-space:nowrap;letter-spacing:.3px}
-.lesson-tool{font-size:.68rem;padding:2px 9px;border-radius:99px;border:1px solid rgba(90,122,90,.3);color:var(--c-main);background:rgba(90,122,90,.06);white-space:nowrap;font-weight:500}
+.lesson-tool{font-size:.68rem;padding:2px 9px;border-radius:99px;border:1px solid rgba(36,94,140,.3);color:var(--c-main);background:rgba(36,94,140,.06);white-space:nowrap;font-weight:500}
 .lesson-status{font-size:.68rem;padding:2px 10px;border-radius:99px;font-weight:500;white-space:nowrap}
-.status-available{background:rgba(90,122,90,.08);border:1px solid rgba(90,122,90,.3);color:var(--c-main)}
+.status-available{background:rgba(36,94,140,.08);border:1px solid rgba(36,94,140,.3);color:var(--c-main)}
 .status-lock{background:var(--c-surface);border:1px solid var(--c-border);color:var(--c-muted)}
 .lesson-arrow{font-size:.8rem;color:var(--c-main);font-weight:500;padding:0 20px;opacity:0;transition:opacity .15s,transform .15s}
 .lesson-card:not(.locked):hover .lesson-arrow{opacity:1;transform:translateX(3px)}
@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .home-card-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text);line-height:1.4;margin-bottom:6px}
 .home-card-desc{font-size:.82rem;color:var(--c-muted);line-height:1.8}
 .home-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.home-card-tag{font-size:.68rem;color:var(--c-main);background:rgba(90,122,90,.07);border:1px solid rgba(90,122,90,.25);padding:2px 9px;border-radius:99px}
+.home-card-tag{font-size:.68rem;color:var(--c-main);background:rgba(36,94,140,.07);border:1px solid rgba(36,94,140,.25);padding:2px 9px;border-radius:99px}
 .home-card-arrow{font-size:.8rem;color:var(--c-main);padding:0 22px;opacity:0;transition:opacity .15s,transform .15s}
 .home-card-link:hover .home-card-arrow{opacity:1;transform:translateX(3px)}
 .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
@@ -110,15 +110,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </head>
 <body>
 <style id="_gs">
-#_gate{position:fixed;inset:0;z-index:9999;background:#f5f3ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
-#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fff;border:1px solid #d8d4cb;border-radius:6px;text-align:center}
-#_gate-title{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:700;color:#2c2b28;margin-bottom:8px}
-#_gate-sub{font-size:.8rem;color:#8c8880;margin-bottom:28px;line-height:1.7}
-#_gate-input{width:100%;padding:10px 14px;border:1px solid #d8d4cb;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f5f3ee;color:#2c2b28;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
-#_gate-input:focus{border-color:#6b7fa3;background:#fff}
-#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#6b7fa3;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
-#_gate-btn:hover{background:#5c6f91}
-#_gate-err{font-size:.76rem;color:#b5703a;margin-top:10px;min-height:16px}
+#_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
+#_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
+#_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
+#_gate-sub{font-size:.8rem;color:#586c80;margin-bottom:28px;line-height:1.7}
+#_gate-input{width:100%;padding:10px 14px;border:1px solid #dee7ef;border-radius:6px;font-size:.95rem;font-family:inherit;background:#f7fafc;color:#344552;outline:none;text-align:center;letter-spacing:.15em;box-sizing:border-box}
+#_gate-input:focus{border-color:#245e8c;background:#fcfdfe}
+#_gate-btn{margin-top:12px;width:100%;padding:11px;background:#245e8c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
+#_gate-btn:hover{background:#1b4a70}
+#_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
 </style>
 <div id="_gate">
   <div id="_gate-box">
@@ -227,7 +227,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
   <!-- Day 0 · 開場 -->
   <div class="part-head">
-    <div class="part-label" style="color:#8a6a4a">開場</div>
+    <div class="part-label" style="color:#1b4a70">開場</div>
     <div class="part-title">雙工具環境設定 + 基礎認識</div>
     <div class="part-line"></div>
     <div class="part-count">1 CH · 55min</div>
@@ -247,7 +247,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
   <!-- Day 1 · 工具入門 + 個人辦公兩案 -->
   <div class="part-head">
-    <div class="part-label" style="color:#b5703a">Day 1</div>
+    <div class="part-label" style="color:#245e8c">Day 1</div>
     <div class="part-title">Day 1 下午 · Gemini Notebook 功能實作 + Gemini 基礎操作 + 串接收尾</div>
     <div class="part-line"></div>
     <div class="part-count">3 篇 · 178min</div>
@@ -287,7 +287,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
   <!-- Day 2 · 進階應用 + 跨來源整合 + 結訓 -->
   <div class="part-head">
-    <div class="part-label" style="color:#5a7a5a">Day 2</div>
+    <div class="part-label" style="color:#245e8c">Day 2</div>
     <div class="part-title">Day 2 · 深化練習 + 雙工具串接</div>
     <div class="part-line"></div>
     <div class="part-count">4 篇 · 190min</div>
