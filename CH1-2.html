@@ -662,10 +662,14 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <tr><th>什麼時候</th><th>做法</th><th>範例</th></tr>
 <tr><td>換完全不同的任務</td><td>開新對話</td><td>剛才整理會議紀錄，現在要寫招募文案</td></tr>
 <tr><td>同一件事要接著做</td><td>繼續對話</td><td>決議清單跑完，接著跑個人行動表，再接著跑跟進信</td></tr>
-</table><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p>本單元三步 prompt 要在<strong>同一個對話視窗</strong>跑完。這樣第二步直接說「結合剛才的決議」就有效，不用重貼資料。</p></section></section><p><strong>(2) 上傳檔案方式</strong></p><p>兩種方法都行：</p><ul>
+</table><section data-kind="重點"><p>→
+本單元三步 prompt 要在<strong>同一個對話視窗</strong>跑完。這樣第二步直接說「結合剛才的決議」就有效，不用重貼資料。
+</p></section><p><strong>(2) 上傳檔案方式</strong></p><p>兩種方法都行：</p><ul>
 <li><strong>拖放</strong>：把逐字稿 .txt 或 .md 拖進輸入框</li>
 <li><strong>點擊迴紋針圖示</strong>：選從裝置上傳</li>
-</ul><p>本課逐字稿素材是 .txt 檔，拖放最快。上傳後 Gemini 輸入框上方會顯示檔名，確認有顯示再送出。</p><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p>免費版 Gemini 每次對話最多上傳 10 份檔案（每份上限 100MB），超過要拆批次或改貼文字。</p></section></section><p><strong>(3) 輸出格式切換</strong></p><p>Gemini 預設可能給段落文字，但你要的是表格或清單。兩種改法：</p><ul>
+</ul><p>本課逐字稿素材是 .txt 檔，拖放最快。上傳後 Gemini 輸入框上方會顯示檔名，確認有顯示再送出。</p><section data-kind="重點"><p>→
+免費版 Gemini 每次對話最多上傳 10 份檔案（每份上限 100MB），超過要拆批次或改貼文字。
+</p></section><p><strong>(3) 輸出格式切換</strong></p><p>Gemini 預設可能給段落文字，但你要的是表格或清單。兩種改法：</p><ul>
 <li><strong>Prompt 裡直接寫</strong>：「輸出：markdown 表格，4 欄」或「輸出：條列清單，每條 &lt; 30 字」</li>
 <li><strong>跑完再追問</strong>：「請改成表格格式」「請把每條壓短在 20 字以內」</li>
 </ul><section data-kind="重點"><p><strong>markdown</strong>＝一種純文字的排版寫法。你只要把 Gemini 給的結果整段複製、貼進 Google Docs 或 Word，就會自動變成整齊的表格或清單，不用自己畫線。</p></section><p>Prompt 裡先寫清楚比事後追問省時。本單元三個 prompt 的「格式」段都已寫好，照用就行。</p><p data-kind="眉標">(03)</p><h2>Prompt 三件套原則</h2><p data-kind="導言">三件套 = 角色 + 任務 + 格式</p><p data-kind="導言"><strong>prompt</strong>＝你打給 AI 的那段指令。辦公室最常用的 prompt 骨架只有三件：角色 + 任務 + 格式。把這三件寫清楚，辦公室 80% 的情況就夠用。</p><h3>(01) 角色 你要 Gemini 扮演什麼身份？</h3><p>「你是小李的會議紀錄整理助手」</p><h3>(02) 任務 具體做什麼？輸入是什麼？</h3><p>「把以下 25 min 業務週會逐字稿，整理成決議清單」</p><h3>(03) 格式 輸出長什麼樣？</h3><p>「markdown 表格，4 欄：誰 / 做什麼 / 何時前 / 找誰確認」</p><p><strong>爛 prompt vs 好 prompt 示範</strong></p><pre data-kind="複製">爛 prompt（模糊）幫我整理一下這個會議紀錄。
@@ -738,7 +742,9 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 任務：把以下供應商議價會議逐字稿，整理成本次談判的決議清單。
 格式：markdown 表格，4 欄 — 誰 / 做什麼 / 何時前 / 找誰確認；至少 3 筆；僅含已確認的決議，仍在討論中的不列入。
 
-[此處貼入 procurement-negotiate-25min.txt]</pre><p><strong>上機步驟（20 min）</strong></p><section data-kind="步驟" data-label="1"><h3>打開 Gemini，確認帳號登入；把你部門的逐字稿 .txt 找好準備拖入</h3></section><section data-kind="步驟" data-label="2"><h3>第 1 步 prompt：跑出決議清單，確認 4 欄齊全、筆數 ≥ 3</h3></section><section data-kind="步驟" data-label="3"><h3>第 2 步 prompt：同一對話接續，跑出個人行動表（只列自己要做的、含「卡關找誰」）</h3></section><section data-kind="步驟" data-label="4"><h3>第 3 步 prompt：選一封最急的跟進信草稿跑出來，確認 ≤ 150 字、結尾有行動句</h3></section><section data-kind="步驟" data-label="5"><h3>對照驗收清單（見第六段），確認格式符合自己部門習慣</h3></section><section data-kind="重點"><section data-kind="重點"><p>→</p></section><section data-kind="重點"><p>完成後自己檢查三件事：三步是不是都在同一個對話視窗跑完？決議清單的「卡關找誰」有沒有填具體人名？跟進信是不是用「你」、控制在 150 字內？</p></section></section><p data-kind="眉標">(06)</p><h2>驗收清單</h2><p>對照以下清單自己確認，有打勾的才算完成。</p><ul>
+[此處貼入 procurement-negotiate-25min.txt]</pre><p><strong>上機步驟（20 min）</strong></p><section data-kind="步驟" data-label="1"><h3>打開 Gemini，確認帳號登入；把你部門的逐字稿 .txt 找好準備拖入</h3></section><section data-kind="步驟" data-label="2"><h3>第 1 步 prompt：跑出決議清單，確認 4 欄齊全、筆數 ≥ 3</h3></section><section data-kind="步驟" data-label="3"><h3>第 2 步 prompt：同一對話接續，跑出個人行動表（只列自己要做的、含「卡關找誰」）</h3></section><section data-kind="步驟" data-label="4"><h3>第 3 步 prompt：選一封最急的跟進信草稿跑出來，確認 ≤ 150 字、結尾有行動句</h3></section><section data-kind="步驟" data-label="5"><h3>對照驗收清單（見第六段），確認格式符合自己部門習慣</h3></section><section data-kind="重點"><p>→
+完成後自己檢查三件事：三步是不是都在同一個對話視窗跑完？決議清單的「卡關找誰」有沒有填具體人名？跟進信是不是用「你」、控制在 150 字內？
+</p></section><p data-kind="眉標">(06)</p><h2>驗收清單</h2><p>對照以下清單自己確認，有打勾的才算完成。</p><ul>
 <li>決議清單：4 欄齊全（誰 / 做什麼 / 何時前 / 找誰確認）</li>
 <li>決議清單：筆數 ≥ 3、閒聊段沒混進來</li>
 <li>個人行動表：只有自己的項目、每條有具體人名的「卡關找誰」</li>
@@ -751,7 +757,19 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <tr><td>ecom-monthly-25min.txt</td><td>怡君電商月度檢討（活動成效 + KPI 差距）</td></tr>
 <tr><td>warehouse-stocktake-25min.txt</td><td>阿翔倉儲盤點（盤盈盤虧 + 缺貨處理）</td></tr>
 <tr><td>procurement-negotiate-25min.txt</td><td>采蓁採購議價（下季報價 + 條件）</td></tr>
-</table><p>每份逐字稿裡都混了一些閒聊，也有「還在討論、沒拍板」的項目——這是故意放的。練習時注意：別把「還在討論的想法」當成「已經決定的事」寫進去。</p><p data-kind="眉標">(08)</p><h2>3 個會卡關的地方 + 解法</h2><section data-kind="重點"><section data-kind="重點"><p>01 開新對話跑第 2 步，Gemini 忘掉決議清單</p></section><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>第 1 步跑出決議清單後，你開了新對話視窗跑第 2 步「依剛才的決議，整理個人行動表」。Gemini 說「請提供決議清單讓我整理」——它根本不記得剛才做的。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>每個 Gemini 對話都是獨立的，開新對話 = 清空記憶。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>三步 prompt 在<strong>同一個對話視窗</strong>跑完。第 2 步說「繼續」或「依剛才的結果」就有效，不用重貼資料。只有在換完全不同任務時才開新對話。</p></section></section></section><section data-kind="重點"><section data-kind="重點"><p>02 「某人提到想做 X」被寫進決議清單</p></section><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>阿宏說「最近大家都在玩直播帶貨，要不要我們也試試看」——決議清單卻寫成「阿宏：開直播帶貨（月底前）」。阿宏下週被問進度，說「我只是提一下，沒說要做啊」。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>Gemini 會把「想法拋出」合理化成「決定要做」，沒加限制 instruction 就會這樣。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>prompt 在「格式」段加一句「仍在討論的提案不列入，只列已確認的決議」。跑完後對照逐字稿核對一遍，確認每筆決議真的在會議中被確認了。</p></section></section></section><section data-kind="重點"><section data-kind="重點"><p>03 跟進信用「您」+ 寫成 300 字商業書信</p></section><section data-kind="重點"><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>Gemini 寫出「您好，承蒙協助，特此說明本次客訴處理進度如下……」—— 400 字，起承轉合，同事看完一肚子火，覺得很假。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>Gemini 預設「商業書信」模板會用「您」+ 鋪陳。不寫格式限制就跑出這種輸出。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>prompt 格式段明寫「禁用『您』改『你』、每封 ≤ 150 字、結尾必須是 XX 一句話」。如果已經跑出 400 字版本，追問「請縮短到 100 字以內，只保留最重要的一個行動句」。</p></section></section></section><p data-kind="眉標">(09)</p><h2>離場前 2 題確認你會了</h2><figure data-kind="互動" data-value="CH1-2.html#1"><div class="quiz-item">
+</table><p>每份逐字稿裡都混了一些閒聊，也有「還在討論、沒拍板」的項目——這是故意放的。練習時注意：別把「還在討論的想法」當成「已經決定的事」寫進去。</p><p data-kind="眉標">(08)</p><h2>3 個會卡關的地方 + 解法</h2><section data-kind="重點"><p>01 開新對話跑第 2 步，Gemini 忘掉決議清單
+現象第 1 步跑出決議清單後，你開了新對話視窗跑第 2 步「依剛才的決議，整理個人行動表」。Gemini 說「請提供決議清單讓我整理」——它根本不記得剛才做的。
+原因每個 Gemini 對話都是獨立的，開新對話 = 清空記憶。
+解法三步 prompt 在<strong>同一個對話視窗</strong>跑完。第 2 步說「繼續」或「依剛才的結果」就有效，不用重貼資料。只有在換完全不同任務時才開新對話。
+</p></section><section data-kind="重點"><p>02 「某人提到想做 X」被寫進決議清單
+現象阿宏說「最近大家都在玩直播帶貨，要不要我們也試試看」——決議清單卻寫成「阿宏：開直播帶貨（月底前）」。阿宏下週被問進度，說「我只是提一下，沒說要做啊」。
+原因Gemini 會把「想法拋出」合理化成「決定要做」，沒加限制 instruction 就會這樣。
+解法prompt 在「格式」段加一句「仍在討論的提案不列入，只列已確認的決議」。跑完後對照逐字稿核對一遍，確認每筆決議真的在會議中被確認了。
+</p></section><section data-kind="重點"><p>03 跟進信用「您」+ 寫成 300 字商業書信
+現象Gemini 寫出「您好，承蒙協助，特此說明本次客訴處理進度如下……」—— 400 字，起承轉合，同事看完一肚子火，覺得很假。
+原因Gemini 預設「商業書信」模板會用「您」+ 鋪陳。不寫格式限制就跑出這種輸出。
+解法prompt 格式段明寫「禁用『您』改『你』、每封 ≤ 150 字、結尾必須是 XX 一句話」。如果已經跑出 400 字版本，追問「請縮短到 100 字以內，只保留最重要的一個行動句」。
+</p></section><p data-kind="眉標">(09)</p><h2>離場前 2 題確認你會了</h2><figure data-kind="互動" data-value="CH1-2.html#1"><div class="quiz-item">
 <div class="quiz-q">Q1（概念驗證）：以下哪個 prompt 設計最能確保決議清單的格式固定、可直接複製使用？</div>
 <div class="quiz-opts">
 <label class="quiz-opt"><input name="q1" type="radio"/><span>A. 「幫我整理這個會議的重點」</span></label>

@@ -729,7 +729,9 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <td>問題和 Sources 可以用中文輸入，介面語言不影響</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>✓</p></section><section data-kind="重點"><p><strong>動手前確認</strong>：Gemini 和 Gemini Notebook 兩個分頁都打得開了嗎？卡在哪一步，先看上面的排除表；排不掉再舉手，其他人可以先往下做。</p></section></section><p data-kind="眉標">(03)</p><h2>兩工具基本差異</h2><h3>一句話原則（先記住再看範例）</h3><table>
+</table><section data-kind="重點"><p>✓
+<strong>動手前確認</strong>：Gemini 和 Gemini Notebook 兩個分頁都打得開了嗎？卡在哪一步，先看上面的排除表；排不掉再舉手，其他人可以先往下做。
+</p></section><p data-kind="眉標">(03)</p><h2>兩工具基本差異</h2><h3>一句話原則（先記住再看範例）</h3><table>
 <thead>
 <tr>
 <th>工具</th>
@@ -746,7 +748,9 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <td>你上傳什麼，它就只根據那些資料回答。<strong>沒上傳，就不答。</strong></td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>記住一條判斷原則</strong>：「不確定資料哪來的，先去 Gemini Notebook。」</p></section></section><h3>為什麼會有這個差異？</h3><p>不重講 AI 原理，只需要記住這個比喻：</p><ul>
+</table><section data-kind="重點"><p>💡
+<strong>記住一條判斷原則</strong>：「不確定資料哪來的，先去 Gemini Notebook。」
+</p></section><h3>為什麼會有這個差異？</h3><p>不重講 AI 原理，只需要記住這個比喻：</p><ul>
 <li><strong>Gemini 像一個讀過非常多書的助理</strong>——你問它問題，它從記憶裡找答案，找不到的地方它會「合理推估」。推估聽起來很合理，但不一定是你公司的實際情況。</li>
 <li><strong>Gemini Notebook 像一個只讀你給它的文件的助理</strong>——你不給它文件，它沒東西讀，就說「不知道」。你給它文件，它從那些文件找答案，找到了會標出來源。</li>
 </ul><p>哪個比較「聰明」？<strong>不是問題所在。</strong> 問題是：你要的答案，資料在哪裡？</p><table>
@@ -799,10 +803,13 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
   </pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">I'm unable to answer this question. I can only provide information that is directly supported by the sources in this notebook.</p><p data-kind="看到">Please add sources related to your query to get an answer.</p><p data-kind="看到">（中譯：我沒辦法回答——我只能依據這本筆記本裡的來源回答。請先加入和你問題相關的來源，才能得到答案。）</p><p data-kind="看到">Gemini Notebook 說「沒有來源，所以沒辦法回答」。這不是功能壞了——這是它設計上的保護：不讓你拿到沒有根據的答案。</p><h3>Demo C — 在 Gemini Notebook 上傳一份 source 後再問</h3><p>把一份文件丟進去，Gemini Notebook 就答得出來——而且每句都有出處。下載這份示範 SOP 跟著做：</p><p><a href="assets/datasets/sop-supplier-management.pdf">⬇ sop-supplier-management.pdf</a>（采蓁供應商管理 SOP，示範用）
 </p><pre data-kind="複製">小李在 Gemini Notebook（已上傳 sop-supplier-management.pdf）
     供應商分級的標準是什麼？
-  </pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依供應商管理辦法，供應商分三級：A 級（年採購額 ≥ 300 萬，或關鍵、獨家、無替代來源料件）、B 級（50–300 萬）、C 級（&lt; 50 萬）。[1]</p><p data-kind="看到">這次有答案了，而且句尾的 [1] 點下去會跳回 SOP 第三條原文。差別就在這——<strong>同一個 Gemini Notebook，沒 source 拒答、有 source 給「查得到出處」的答案</strong>。用法就是：先餵資料，再問。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>同一個問題，兩種回應。哪個「對」？取決於你要什麼：</strong><br/>
+  </pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依供應商管理辦法，供應商分三級：A 級（年採購額 ≥ 300 萬，或關鍵、獨家、無替代來源料件）、B 級（50–300 萬）、C 級（&lt; 50 萬）。[1]</p><p data-kind="看到">這次有答案了，而且句尾的 [1] 點下去會跳回 SOP 第三條原文。差別就在這——<strong>同一個 Gemini Notebook，沒 source 拒答、有 source 給「查得到出處」的答案</strong>。用法就是：先餵資料，再問。</p><section data-kind="重點"><p>💡
+
+<strong>同一個問題，兩種回應。哪個「對」？取決於你要什麼：</strong><br/>
       你要快速了解業界行情、生成初稿 → Gemini 回答的有用<br/>
       你要知道弄一下精選商行自己的業績 → 那個數字不存在於 Gemini，要去 Gemini Notebook 上傳訂單資料才有
-    </p></section></section><h3>那把同一份文件「上傳到 Gemini」問呢？——最隱蔽的坑</h3><p>很多人會想：那我把這份 SOP 直接上傳到 Gemini 問，不就好了？確實可以——Gemini 讀得了上傳的檔案，<strong>短而清楚的文件常常也答得不錯</strong>。正因為「常常有用」，這才是最隱蔽的坑。</p><pre data-kind="複製">小李在 Gemini（已上傳同一份 sop-supplier-management.pdf）
+    
+</p></section><h3>那把同一份文件「上傳到 Gemini」問呢？——最隱蔽的坑</h3><p>很多人會想：那我把這份 SOP 直接上傳到 Gemini 問，不就好了？確實可以——Gemini 讀得了上傳的檔案，<strong>短而清楚的文件常常也答得不錯</strong>。正因為「常常有用」，這才是最隱蔽的坑。</p><pre data-kind="複製">小李在 Gemini（已上傳同一份 sop-supplier-management.pdf）
     供應商分級的標準是什麼？
   </pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">供應商一般依年採購金額與重要性分級，常見做法是分成 A、B、C 三級：A 級為核心或高採購額供應商，需最嚴格的稽核與定期評鑑，B 級次之，C 級為一般供應商……</p><p data-kind="看到">答案讀起來很順、很有自信——但仔細看：<strong>沒有出處角標</strong>，講的還是「業界通常怎麼分」，不一定是你這份 SOP 第三條寫的門檻。你沒辦法一眼確認它到底是<strong>讀了你的文件</strong>、還是<strong>用本來就會的常識補的</strong>。對照 Demo C 的 Gemini Notebook——有 [1] 能跳回原文——差別就在這裡。</p><p><strong>真正的風險：它「不讀你的文件、改用訓練資料」回答，而且不會告訴你。</strong>短文件它通常讀得對；但只要文件一長、某條規定跟業界慣例不同、或答案藏在後段，它就可能沒讀到、讀錯、或用常識補——你拿到的還是一個流暢有自信的答案，看不出哪裡不對。</p><section data-kind="重點"><p><strong>為什麼會這樣？</strong>理解這 4 點，就懂什麼時候不能只信上傳到 Gemini 的答案：<br/>
   ① <strong>它的本質是「生成」不是「查詢」</strong>——目標是產出一個通順合理的答案，不是「在你的文件裡找出處」。<br/>
@@ -862,7 +869,31 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <li>Gemini 免費版（任一 Google 帳號，個人 Gmail 也可以）</li>
 <li>Gemini Notebook 免費版（用同一個 Google 帳號登入）</li>
 <li>上課前一週，先在公司電腦確認兩個都打得開；如果公司帳號被擋，先備好個人 Gmail</li>
-</ul><p data-kind="眉標">(08)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><section data-kind="重點"><p>錯誤 1</p></section><section data-kind="重點"><p>以為介面打不開代表工具壞了</p></section><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>公司電腦用公司帳號打開 Gemini 或 Gemini Notebook，看到「無法使用此功能」或「此服務不適用於你的帳戶」，你以為是工具出問題。</p></section><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>公司 Google Workspace 管理員可能未開放外部 AI 服務。這是公司政策問題，不是工具壞了。</p></section><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>今天先用個人 Gmail 登入練習操作流程。確認工具用法後，再跟公司資訊部詢問授權方式。課程全程可以用個人帳號，不影響學習。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>錯誤 2</p></section><section data-kind="重點"><p>以為 Gemini Notebook 不能回答是因為 AI 不夠聰明</p></section><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>在 Gemini Notebook 沒有上傳任何文件就問問題，看到「無法回答」，以為 Gemini Notebook 比 Gemini 差，不好用。</p></section><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>Gemini Notebook 設計上就是「只根據你上傳的文件回答」。沒有文件不是功能限制，是它的設計核心——目的是讓你不會拿到沒有根據的答案。</p></section><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>認清這兩個工具是不同設計哲學，不是好不好的問題。上傳文件後，Gemini Notebook 會有引用標記，這是 Gemini 給不了的東西。CH1-1 上傳文件後就會看到差異。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>錯誤 3</p></section><section data-kind="重點"><p>用手機打開工具</p></section><section data-kind="重點"><p>現象</p></section><section data-kind="重點"><p>你用手機打開 Gemini 或 Gemini Notebook。手機版介面和電腦版差很多，上傳文件不順，Gemini Notebook 的來源側欄預設收起來找不到。</p></section><section data-kind="重點"><p>原因</p></section><section data-kind="重點"><p>這兩個工具的完整功能設計都是針對電腦瀏覽器。手機版是簡化版，部分功能位置不同或需要多點幾步。</p></section><section data-kind="重點"><p>解法</p></section><section data-kind="重點"><p>今天的課用電腦。如果只有平板，用橫向模式、桌面版瀏覽器模式比較接近電腦體驗。手機版用法可以課後自行探索，但不是本課的操作目標。</p></section></section><p data-kind="眉標">(09)</p><h2>檢核題 2 條</h2><figure data-kind="示意"><div class="quiz-item">
+</ul><p data-kind="眉標">(08)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p>錯誤 1
+以為介面打不開代表工具壞了
+現象
+公司電腦用公司帳號打開 Gemini 或 Gemini Notebook，看到「無法使用此功能」或「此服務不適用於你的帳戶」，你以為是工具出問題。
+原因
+公司 Google Workspace 管理員可能未開放外部 AI 服務。這是公司政策問題，不是工具壞了。
+解法
+今天先用個人 Gmail 登入練習操作流程。確認工具用法後，再跟公司資訊部詢問授權方式。課程全程可以用個人帳號，不影響學習。
+</p></section><section data-kind="重點"><p>錯誤 2
+以為 Gemini Notebook 不能回答是因為 AI 不夠聰明
+現象
+在 Gemini Notebook 沒有上傳任何文件就問問題，看到「無法回答」，以為 Gemini Notebook 比 Gemini 差，不好用。
+原因
+Gemini Notebook 設計上就是「只根據你上傳的文件回答」。沒有文件不是功能限制，是它的設計核心——目的是讓你不會拿到沒有根據的答案。
+解法
+認清這兩個工具是不同設計哲學，不是好不好的問題。上傳文件後，Gemini Notebook 會有引用標記，這是 Gemini 給不了的東西。CH1-1 上傳文件後就會看到差異。
+</p></section><section data-kind="重點"><p>錯誤 3
+用手機打開工具
+現象
+你用手機打開 Gemini 或 Gemini Notebook。手機版介面和電腦版差很多，上傳文件不順，Gemini Notebook 的來源側欄預設收起來找不到。
+原因
+這兩個工具的完整功能設計都是針對電腦瀏覽器。手機版是簡化版，部分功能位置不同或需要多點幾步。
+解法
+今天的課用電腦。如果只有平板，用橫向模式、桌面版瀏覽器模式比較接近電腦體驗。手機版用法可以課後自行探索，但不是本課的操作目標。
+</p></section><p data-kind="眉標">(09)</p><h2>檢核題 2 條</h2><figure data-kind="示意"><div class="quiz-item">
 <div class="quiz-q">Q1（工具差異確認）：你是小李，主管要你「確認這份客戶合約的付款條件是 30 天還是 45 天」。合約是 PDF 檔，你手上有。下面哪個做法<strong>最直接</strong>找到答案？</div>
 <div class="quiz-opts">
 <div class="quiz-opt">A. 用 Gemini 問「一般貿易合約付款條件是幾天」</div>
