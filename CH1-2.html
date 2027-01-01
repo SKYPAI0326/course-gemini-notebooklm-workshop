@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -654,11 +656,11 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <div class="outcome-item"><strong>能操作 Gemini 介面三個關鍵動作</strong>（新對話 vs 繼續對話、上傳檔案、切換輸出格式）</div>
 <div class="outcome-item"><strong>能用三件套 prompt 跑完完整三步流程</strong>（決議清單 + 個人行動表 + 跟進信），同一對話視窗接續不重貼資料</div>
 <div class="outcome-item"><strong>能選自己部門變體</strong>（5 選 1）跑出一份整理好的會議紀錄，格式符合自己部門習慣</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>破題：小李的會後困境</h2><p data-kind="導言">情境設定</p><p data-kind="導言">業務副理小李剛開完業務週會。25 min、4 人、業績檢討 + 兩件客訴處理。發言亂序，沒人做正式紀錄。</p><p>會後小李要產出三件東西：</p><ul>
+</div></figure><p data-kind="眉標">(01)</p><h2>破題：小李的會後困境</h2><p data-kind="眉標">情境設定</p><p data-kind="導言">業務副理小李剛開完業務週會。25 min、4 人、業績檢討 + 兩件客訴處理。發言亂序，沒人做正式紀錄。</p><p>會後小李要產出三件東西：</p><ul>
 <li>本週業績問題決議清單</li>
 <li>自己的個人行動表（誰負責 / 何時前 / 卡關找誰）</li>
 <li>1-2 封跟進信草稿</li>
-</ul><p>手寫整理 60 min，Gemini 跑得好 15 min。</p><p><strong>小李的真實困難不是不會用 Gemini</strong>，是「不知道 prompt 要怎麼寫才能跑出可以直接用的東西」。每次試，Gemini 給他的東西格式不對，要花 20 min 再改。</p><section data-kind="讀完之後"><p>這單元任務：先把 Gemini 介面操作摸熟，再用三件套 prompt 跑完小李這場會議的整理流程，最後換成你的部門變體跑一遍。</p></section><p data-kind="眉標">(02)</p><h2>介面操作說明</h2><p data-kind="導言">三個第一次用最容易卡住的操作</p><p data-kind="導言">先把這三個弄清楚，等一下上機就不會卡——看完直接動手，操作一遍就記住了。</p><p><strong>(0) 先打開 Gemini</strong>（從來沒開過的人，從這 4 步開始）</p><section data-kind="步驟" data-label="1"><h3>打開瀏覽器</h3><p>Chrome、Edge、Safari 任一個都可以。</p></section><section data-kind="步驟" data-label="2"><h3>在最上面的網址列輸入 gemini.google.com，按 Enter</h3><p>這就是 Gemini 的網址，記下來。</p></section><section data-kind="步驟" data-label="3"><h3>右上角點「登入」，用你的 Google 帳號登入</h3><p>就是你平常收 Gmail 的那個帳號。已經登入過就會直接進去。</p></section><section data-kind="步驟" data-label="4"><h3>看到畫面中央／最下方有一條空白輸入框 = 成功</h3><p>那條框，就是等一下你打字下指令的地方。</p></section><figure><img alt="Gemini 登入後的主畫面：中央／底部是對話輸入框，左上可開新對話，輸入框旁可上傳檔案" src="assets/screenshots/gemini-home.png"/><figcaption>Gemini 登入後的主畫面：畫面中央那條就是對話輸入框（開始對話後會移到最下方），左上可開「新對話」，輸入框左側的 ＋ 可上傳檔案。</figcaption></figure><p><strong>(1) 新對話 vs 繼續對話</strong></p><p>開新對話 = Gemini 忘掉前面講的全部。繼續對話 = 它記得。</p><table>
+</ul><p>手寫整理 60 min，Gemini 跑得好 15 min。</p><p><strong>小李的真實困難不是不會用 Gemini</strong>，是「不知道 prompt 要怎麼寫才能跑出可以直接用的東西」。每次試，Gemini 給他的東西格式不對，要花 20 min 再改。</p><section data-kind="讀完之後"><p>這單元任務：先把 Gemini 介面操作摸熟，再用三件套 prompt 跑完小李這場會議的整理流程，最後換成你的部門變體跑一遍。</p></section><p data-kind="眉標">(02)</p><h2>介面操作說明</h2><p data-kind="眉標">三個第一次用最容易卡住的操作</p><p data-kind="導言">先把這三個弄清楚，等一下上機就不會卡——看完直接動手，操作一遍就記住了。</p><p><strong>(0) 先打開 Gemini</strong>（從來沒開過的人，從這 4 步開始）</p><section data-kind="步驟" data-label="1"><h3>打開瀏覽器</h3><p>Chrome、Edge、Safari 任一個都可以。</p></section><section data-kind="步驟" data-label="2"><h3>在最上面的網址列輸入 gemini.google.com，按 Enter</h3><p>這就是 Gemini 的網址，記下來。</p></section><section data-kind="步驟" data-label="3"><h3>右上角點「登入」，用你的 Google 帳號登入</h3><p>就是你平常收 Gmail 的那個帳號。已經登入過就會直接進去。</p></section><section data-kind="步驟" data-label="4"><h3>看到畫面中央／最下方有一條空白輸入框 = 成功</h3><p>那條框，就是等一下你打字下指令的地方。</p></section><figure><img alt="Gemini 登入後的主畫面：中央／底部是對話輸入框，左上可開新對話，輸入框旁可上傳檔案" src="assets/screenshots/gemini-home.png"/><figcaption>Gemini 登入後的主畫面：畫面中央那條就是對話輸入框（開始對話後會移到最下方），左上可開「新對話」，輸入框左側的 ＋ 可上傳檔案。</figcaption></figure><p><strong>(1) 新對話 vs 繼續對話</strong></p><p>開新對話 = Gemini 忘掉前面講的全部。繼續對話 = 它記得。</p><table>
 <tr><th>什麼時候</th><th>做法</th><th>範例</th></tr>
 <tr><td>換完全不同的任務</td><td>開新對話</td><td>剛才整理會議紀錄，現在要寫招募文案</td></tr>
 <tr><td>同一件事要接著做</td><td>繼續對話</td><td>決議清單跑完，接著跑個人行動表，再接著跑跟進信</td></tr>
@@ -672,17 +674,17 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 </p></section><p><strong>(3) 輸出格式切換</strong></p><p>Gemini 預設可能給段落文字，但你要的是表格或清單。兩種改法：</p><ul>
 <li><strong>Prompt 裡直接寫</strong>：「輸出：markdown 表格，4 欄」或「輸出：條列清單，每條 &lt; 30 字」</li>
 <li><strong>跑完再追問</strong>：「請改成表格格式」「請把每條壓短在 20 字以內」</li>
-</ul><section data-kind="重點"><p><strong>markdown</strong>＝一種純文字的排版寫法。你只要把 Gemini 給的結果整段複製、貼進 Google Docs 或 Word，就會自動變成整齊的表格或清單，不用自己畫線。</p></section><p>Prompt 裡先寫清楚比事後追問省時。本單元三個 prompt 的「格式」段都已寫好，照用就行。</p><p data-kind="眉標">(03)</p><h2>Prompt 三件套原則</h2><p data-kind="導言">三件套 = 角色 + 任務 + 格式</p><p data-kind="導言"><strong>prompt</strong>＝你打給 AI 的那段指令。辦公室最常用的 prompt 骨架只有三件：角色 + 任務 + 格式。把這三件寫清楚，辦公室 80% 的情況就夠用。</p><h3>(01) 角色 你要 Gemini 扮演什麼身份？</h3><p>「你是小李的會議紀錄整理助手」</p><h3>(02) 任務 具體做什麼？輸入是什麼？</h3><p>「把以下 25 min 業務週會逐字稿，整理成決議清單」</p><h3>(03) 格式 輸出長什麼樣？</h3><p>「markdown 表格，4 欄：誰 / 做什麼 / 何時前 / 找誰確認」</p><p><strong>爛 prompt vs 好 prompt 示範</strong></p><pre data-kind="複製">爛 prompt（模糊）幫我整理一下這個會議紀錄。
+</ul><section data-kind="重點"><p><strong>markdown</strong>＝一種純文字的排版寫法。你只要把 Gemini 給的結果整段複製、貼進 Google Docs 或 Word，就會自動變成整齊的表格或清單，不用自己畫線。</p></section><p>Prompt 裡先寫清楚比事後追問省時。本單元三個 prompt 的「格式」段都已寫好，照用就行。</p><p data-kind="眉標">(03)</p><h2>Prompt 三件套原則</h2><p data-kind="眉標">三件套 = 角色 + 任務 + 格式</p><p data-kind="導言"><strong>prompt</strong>＝你打給 AI 的那段指令。辦公室最常用的 prompt 骨架只有三件：角色 + 任務 + 格式。把這三件寫清楚，辦公室 80% 的情況就夠用。</p><h3>(01) 角色 你要 Gemini 扮演什麼身份？</h3><p>「你是小李的會議紀錄整理助手」</p><h3>(02) 任務 具體做什麼？輸入是什麼？</h3><p>「把以下 25 min 業務週會逐字稿，整理成決議清單」</p><h3>(03) 格式 輸出長什麼樣？</h3><p>「markdown 表格，4 欄：誰 / 做什麼 / 何時前 / 找誰確認」</p><p><strong>爛 prompt vs 好 prompt 示範</strong></p><pre data-kind="複製">爛 prompt（模糊）幫我整理一下這個會議紀錄。
 
-[貼逐字稿]</pre><p data-kind="看到">Gemini 的回應（爛 prompt）</p><p data-kind="看到">Gemini 可能給你一段 400 字的摘要段落，或隨機給 3-5 個重點，格式不確定、欄位不齊，有時連誰負責什麼都講不清楚。</p><p data-kind="看到">輸出不可預測 = 你要花時間改，或再追問兩輪。</p><pre data-kind="複製">好 prompt（三件套）角色：你是業務副理小李的會議紀錄整理助手。
+[貼逐字稿]</pre><section data-kind="看到"><p><strong>Gemini 的回應（爛 prompt）</strong></p><p>Gemini 可能給你一段 400 字的摘要段落，或隨機給 3-5 個重點，格式不確定、欄位不齊，有時連誰負責什麼都講不清楚。</p><p data-kind="看到">輸出不可預測 = 你要花時間改，或再追問兩輪。</p></section><pre data-kind="複製">好 prompt（三件套）角色：你是業務副理小李的會議紀錄整理助手。
 任務：把以下 25 min 業務週會逐字稿，整理成本週的決議清單。
 格式：markdown 表格，4 欄 — 誰 / 做什麼 / 何時前 / 找誰確認；至少 4 筆；閒聊段落不列入。
 
-[貼逐字稿]</pre><p data-kind="看到">Gemini 的回應（三件套 prompt）</p><p data-kind="看到">Gemini 產出一張 4 欄表格，5 筆決議，例：</p><p data-kind="看到">| 誰 | 做什麼 | 何時前 | 找誰確認 |<br/>
+[貼逐字稿]</pre><section data-kind="看到"><p><strong>Gemini 的回應（三件套 prompt）</strong></p><p>Gemini 產出一張 4 欄表格，5 筆決議，例：</p><p>| 誰 | 做什麼 | 何時前 | 找誰確認 |<br/>
       |---|---|---|---|<br/>
       | 小李 | 聯絡 B 客戶確認訂單狀態 | 週三前 | 小李主管 |<br/>
       | 小陳 | 更新業績追蹤表 | 週四前 | 小李 |<br/>
-      | ... | ... | ... | ... |</p><p data-kind="看到">格式固定、欄位齊全，可以直接 copy 進 Google Docs 或寄信用。</p><p><strong>常見錯誤：這兩種問法最常讓人卡</strong></p><p><strong>錯誤 1：問太模糊</strong></p><p>「幫我整理一下」「幫我看看這份會議」「整理出重點」——Gemini 不知道你要什麼格式、幾欄、幾筆，輸出就會每次不一樣。修法：任務段加一句「整理成 XX 格式」或「輸出要包含 XX 欄位」。</p><p><strong>錯誤 2：一次問太多件事</strong></p><p>「幫我整理決議清單、個人行動表、寫跟進信、還有摘要一份 100 字給老闆看」——Gemini 通常只把第一件做好，後面的越來越草率。修法：三步走。每一步一個 prompt，同一個對話視窗繼續，就不用重貼資料。</p><figure data-kind="示意"><div class="fill-card">
+      | ... | ... | ... | ... |</p><p data-kind="看到">格式固定、欄位齊全，可以直接 copy 進 Google Docs 或寄信用。</p></section><p><strong>常見錯誤：這兩種問法最常讓人卡</strong></p><p><strong>錯誤 1：問太模糊</strong></p><p>「幫我整理一下」「幫我看看這份會議」「整理出重點」——Gemini 不知道你要什麼格式、幾欄、幾筆，輸出就會每次不一樣。修法：任務段加一句「整理成 XX 格式」或「輸出要包含 XX 欄位」。</p><p><strong>錯誤 2：一次問太多件事</strong></p><p>「幫我整理決議清單、個人行動表、寫跟進信、還有摘要一份 100 字給老闆看」——Gemini 通常只把第一件做好，後面的越來越草率。修法：三步走。每一步一個 prompt，同一個對話視窗繼續，就不用重貼資料。</p><figure data-kind="示意"><div class="fill-card">
 <div class="fill-card-label">✍ 換你組一個：填這三格，組起來就是你的 prompt（先在這寫，再複製去 Gemini）</div>
 <div class="fill-row"><div class="fill-key">角色</div><div class="fill-blank" contenteditable="true" data-ph="例：你是業務副理小李的會議紀錄整理助手"></div></div>
 <div class="fill-row"><div class="fill-key">任務</div><div class="fill-blank" contenteditable="true" data-ph="例：把以下這份逐字稿整理成本週的決議清單"></div></div>
@@ -693,19 +695,19 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 任務：把以下 25 min 業務週會逐字稿，整理成本週的決議清單。
 格式：markdown 表格，4 欄 — 誰 / 做什麼 / 何時前 / 找誰確認；至少 4 筆；閒聊與情緒發洩段落不列入。
 
-[此處拖入或貼上 sales-weekly-25min.txt]</pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">Gemini 整理出 5 筆決議清單：</p><p data-kind="看到">| 誰 | 做什麼 | 何時前 | 找誰確認 |<br/>
+[此處拖入或貼上 sales-weekly-25min.txt]</pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>Gemini 整理出 5 筆決議清單：</p><p>| 誰 | 做什麼 | 何時前 | 找誰確認 |<br/>
       |---|---|---|---|<br/>
       | 小李 | 聯絡 B 客戶確認本月訂單是否取消 | 週三前 | 業務主管 |<br/>
       | 小陳 | 更新本週業績追蹤表並標記落後項 | 週四前 | 小李 |<br/>
       | 全體業務 | 這週每人至少打 5 通開發電話 | 週五前 | 小李 |<br/>
       | 小李 | 回覆 A 客戶客訴，說明處理方案 | 明天前 | 業務主管 |<br/>
-      | 小陳 | 追 C 供應商缺貨處理進度 | 週三前 | 小李 |</p><p data-kind="看到">實際輸出每次略有差異。重點是 4 欄齊全、筆數 ≥ 4、閒聊段沒混進來。</p><p><strong>第 2 步：個人行動表（3-4 min）</strong></p><pre data-kind="複製">小李在 Gemini（第 2 步 · 同一對話視窗接續）繼續。依剛才的決議清單，整理小李「本週個人行動表」。
-格式：條列清單，每條包含 — 日期 / 要做什麼 / 卡關了找誰；只列小李自己要做的事，其他人的決議不列。</pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">小李本週個人行動表：</p><p data-kind="看到">- 明天：回覆 A 客戶客訴，說明處理方案 → 卡關找業務主管<br/>
+      | 小陳 | 追 C 供應商缺貨處理進度 | 週三前 | 小李 |</p><p data-kind="看到">實際輸出每次略有差異。重點是 4 欄齊全、筆數 ≥ 4、閒聊段沒混進來。</p></section><p><strong>第 2 步：個人行動表（3-4 min）</strong></p><pre data-kind="複製">小李在 Gemini（第 2 步 · 同一對話視窗接續）繼續。依剛才的決議清單，整理小李「本週個人行動表」。
+格式：條列清單，每條包含 — 日期 / 要做什麼 / 卡關了找誰；只列小李自己要做的事，其他人的決議不列。</pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>小李本週個人行動表：</p><p>- 明天：回覆 A 客戶客訴，說明處理方案 → 卡關找業務主管<br/>
       - 週三前：聯絡 B 客戶確認本月訂單是否取消 → 卡關找業務主管<br/>
-      - 週五前：確認全體業務本週開發電話達標情況 → 卡關找小陳查報表</p><p data-kind="看到">「卡關了找誰」這欄很關鍵。回家自己用時這欄能讓你不卡住。</p><p><strong>第 3 步：跟進信（3 min）</strong></p><pre data-kind="複製">小李在 Gemini（第 3 步 · 同一對話視窗接續）最後一步。針對 A 客戶客訴這件事，幫小李寫一封跟進信草稿。
-要求：語氣是「業務副理向客戶說明進度」；禁用「您」改「你」；主旨含日期 + 主題；結尾必須有「有任何問題請回覆這封信」；全信 ≤ 150 字。</pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到"><strong>主旨：[0102] A 客戶客訴處理進度說明</strong></p><p data-kind="看到">你好，感謝你告知上週的問題。我們已確認是出貨流程的疏失，責任部門本週四前完成內部檢討，我會親自追進度。<br/>
+      - 週五前：確認全體業務本週開發電話達標情況 → 卡關找小陳查報表</p><p data-kind="看到">「卡關了找誰」這欄很關鍵。回家自己用時這欄能讓你不卡住。</p></section><p><strong>第 3 步：跟進信（3 min）</strong></p><pre data-kind="複製">小李在 Gemini（第 3 步 · 同一對話視窗接續）最後一步。針對 A 客戶客訴這件事，幫小李寫一封跟進信草稿。
+要求：語氣是「業務副理向客戶說明進度」；禁用「您」改「你」；主旨含日期 + 主題；結尾必須有「有任何問題請回覆這封信」；全信 ≤ 150 字。</pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p><strong>主旨：[0102] A 客戶客訴處理進度說明</strong></p><p>你好，感謝你告知上週的問題。我們已確認是出貨流程的疏失，責任部門本週四前完成內部檢討，我會親自追進度。<br/>
       預計週五前給你書面說明與補救方案。<br/>
-      有任何問題請回覆這封信。</p><p data-kind="看到">——小李</p><p data-kind="看到">禁用「您」改「你」要明寫在 prompt，Gemini 預設商業書信會用「您」。</p><p><strong>示範結束補一句</strong>：三步完成了。回頭看，每步的三件套：角色都一樣（小李的整理助手），任務每步不同，格式每步不同。骨架不變，只換任務和格式，就能跑完整份會議整理。</p><p><strong>如何要求 Gemini 調整格式（額外示範 1 min）</strong>：</p><pre data-kind="複製">如果決議清單貼上 Google Docs 後跑版，可以這樣追問請把剛才的決議清單改成純文字條列（不用 markdown 表格），每條格式：「誰：做什麼（何時前）」。</pre><section data-kind="讀完之後"><p>三步 prompt，同一個對話視窗跑完。骨架不變，換素材就能套到你的部門會議。</p></section><h3>多練一招：同一份逐字稿，換任務、換格式</h3><p>很多人只會叫 AI「幫我摘要」，結果拿到一大段文字還是要自己整理。其實<strong>骨架（角色＋任務＋格式）不變，只要換「任務」和「格式」這兩格，同一份逐字稿就能變成完全不同的東西</strong>。在剛才同一個對話視窗，接著貼下面兩條試試：</p><pre data-kind="複製">變化 1 · 給老闆的一句話摘要根據剛才這份會議，幫我寫「一句話」回報給老闆：這場會最重要的結論是什麼。不超過 40 字，直接講結論，不要鋪陳。</pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">本週達成約七成、未達標，A 客戶客訴與 B 客戶訂單兩件已分派處理。</p><pre data-kind="複製">變化 2 · 我自己的待辦清單從剛才的決議裡，只挑出「跟我有關、我要做」的事，列成待辦清單（□ 開頭），每條註明截止日；沒有截止日的標「未定」。</pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">□ 回覆 A 客戶客訴處理方案（明天前）<br/>□ 聯絡 B 客戶確認訂單是否取消（週三前）<br/>□ 打 5 通開發電話（週五前）</p><section data-kind="重點"><p>看出來了嗎？<strong>素材一樣、骨架一樣，只換「任務」和「格式」，輸出就完全不同。</strong>下次別只說「幫我摘要」——先想清楚你要的「任務」（摘要？待辦？通知？）和「格式」（一句話？條列？表格？），AI 才給得到你真正能用的東西。</p></section><p><strong>換你做一次</strong>：用同一份逐字稿，想一個你工作上真的會用到的產出（例：給同事的提醒、下週工作重點），自己組任務＋格式，寫在下面。</p><figure data-kind="示意"><div class="fill-card">
+      有任何問題請回覆這封信。</p><p>——小李</p><p data-kind="看到">禁用「您」改「你」要明寫在 prompt，Gemini 預設商業書信會用「您」。</p></section><p><strong>示範結束補一句</strong>：三步完成了。回頭看，每步的三件套：角色都一樣（小李的整理助手），任務每步不同，格式每步不同。骨架不變，只換任務和格式，就能跑完整份會議整理。</p><p><strong>如何要求 Gemini 調整格式（額外示範 1 min）</strong>：</p><pre data-kind="複製">如果決議清單貼上 Google Docs 後跑版，可以這樣追問請把剛才的決議清單改成純文字條列（不用 markdown 表格），每條格式：「誰：做什麼（何時前）」。</pre><section data-kind="讀完之後"><p>三步 prompt，同一個對話視窗跑完。骨架不變，換素材就能套到你的部門會議。</p></section><h3>多練一招：同一份逐字稿，換任務、換格式</h3><p>很多人只會叫 AI「幫我摘要」，結果拿到一大段文字還是要自己整理。其實<strong>骨架（角色＋任務＋格式）不變，只要換「任務」和「格式」這兩格，同一份逐字稿就能變成完全不同的東西</strong>。在剛才同一個對話視窗，接著貼下面兩條試試：</p><pre data-kind="複製">變化 1 · 給老闆的一句話摘要根據剛才這份會議，幫我寫「一句話」回報給老闆：這場會最重要的結論是什麼。不超過 40 字，直接講結論，不要鋪陳。</pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>本週達成約七成、未達標，A 客戶客訴與 B 客戶訂單兩件已分派處理。</p></section><pre data-kind="複製">變化 2 · 我自己的待辦清單從剛才的決議裡，只挑出「跟我有關、我要做」的事，列成待辦清單（□ 開頭），每條註明截止日；沒有截止日的標「未定」。</pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>□ 回覆 A 客戶客訴處理方案（明天前）<br/>□ 聯絡 B 客戶確認訂單是否取消（週三前）<br/>□ 打 5 通開發電話（週五前）</p></section><section data-kind="重點"><p>看出來了嗎？<strong>素材一樣、骨架一樣，只換「任務」和「格式」，輸出就完全不同。</strong>下次別只說「幫我摘要」——先想清楚你要的「任務」（摘要？待辦？通知？）和「格式」（一句話？條列？表格？），AI 才給得到你真正能用的東西。</p></section><p><strong>換你做一次</strong>：用同一份逐字稿，想一個你工作上真的會用到的產出（例：給同事的提醒、下週工作重點），自己組任務＋格式，寫在下面。</p><figure data-kind="示意"><div class="fill-card">
 <div class="fill-card-label">✍ 換你換一種任務／格式（內容只存在你的瀏覽器，重整就清空，不會上傳）</div>
 <div class="fill-row"><div class="fill-key">任務</div><div class="fill-blank" contenteditable="true" data-ph="例：把這場會整理成給同事的 3 點提醒"></div></div>
 <div class="fill-row"><div class="fill-key">格式</div><div class="fill-blank" contenteditable="true" data-ph="例：條列 3 點，每點一句話，口氣親切"></div></div>
@@ -758,17 +760,17 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <tr><td>warehouse-stocktake-25min.txt</td><td>阿翔倉儲盤點（盤盈盤虧 + 缺貨處理）</td></tr>
 <tr><td>procurement-negotiate-25min.txt</td><td>采蓁採購議價（下季報價 + 條件）</td></tr>
 </table><p>每份逐字稿裡都混了一些閒聊，也有「還在討論、沒拍板」的項目——這是故意放的。練習時注意：別把「還在討論的想法」當成「已經決定的事」寫進去。</p><p data-kind="眉標">(08)</p><h2>3 個會卡關的地方 + 解法</h2><section data-kind="重點"><p>01 開新對話跑第 2 步，Gemini 忘掉決議清單
-現象第 1 步跑出決議清單後，你開了新對話視窗跑第 2 步「依剛才的決議，整理個人行動表」。Gemini 說「請提供決議清單讓我整理」——它根本不記得剛才做的。
-原因每個 Gemini 對話都是獨立的，開新對話 = 清空記憶。
-解法三步 prompt 在<strong>同一個對話視窗</strong>跑完。第 2 步說「繼續」或「依剛才的結果」就有效，不用重貼資料。只有在換完全不同任務時才開新對話。
+</p><p><strong>現象</strong></p><p>第 1 步跑出決議清單後，你開了新對話視窗跑第 2 步「依剛才的決議，整理個人行動表」。Gemini 說「請提供決議清單讓我整理」——它根本不記得剛才做的。
+</p><p><strong>原因</strong></p><p>每個 Gemini 對話都是獨立的，開新對話 = 清空記憶。
+</p><p><strong>解法</strong></p><p>三步 prompt 在<strong>同一個對話視窗</strong>跑完。第 2 步說「繼續」或「依剛才的結果」就有效，不用重貼資料。只有在換完全不同任務時才開新對話。
 </p></section><section data-kind="重點"><p>02 「某人提到想做 X」被寫進決議清單
-現象阿宏說「最近大家都在玩直播帶貨，要不要我們也試試看」——決議清單卻寫成「阿宏：開直播帶貨（月底前）」。阿宏下週被問進度，說「我只是提一下，沒說要做啊」。
-原因Gemini 會把「想法拋出」合理化成「決定要做」，沒加限制 instruction 就會這樣。
-解法prompt 在「格式」段加一句「仍在討論的提案不列入，只列已確認的決議」。跑完後對照逐字稿核對一遍，確認每筆決議真的在會議中被確認了。
+</p><p><strong>現象</strong></p><p>阿宏說「最近大家都在玩直播帶貨，要不要我們也試試看」——決議清單卻寫成「阿宏：開直播帶貨（月底前）」。阿宏下週被問進度，說「我只是提一下，沒說要做啊」。
+</p><p><strong>原因</strong></p><p>Gemini 會把「想法拋出」合理化成「決定要做」，沒加限制 instruction 就會這樣。
+</p><p><strong>解法</strong></p><p>prompt 在「格式」段加一句「仍在討論的提案不列入，只列已確認的決議」。跑完後對照逐字稿核對一遍，確認每筆決議真的在會議中被確認了。
 </p></section><section data-kind="重點"><p>03 跟進信用「您」+ 寫成 300 字商業書信
-現象Gemini 寫出「您好，承蒙協助，特此說明本次客訴處理進度如下……」—— 400 字，起承轉合，同事看完一肚子火，覺得很假。
-原因Gemini 預設「商業書信」模板會用「您」+ 鋪陳。不寫格式限制就跑出這種輸出。
-解法prompt 格式段明寫「禁用『您』改『你』、每封 ≤ 150 字、結尾必須是 XX 一句話」。如果已經跑出 400 字版本，追問「請縮短到 100 字以內，只保留最重要的一個行動句」。
+</p><p><strong>現象</strong></p><p>Gemini 寫出「您好，承蒙協助，特此說明本次客訴處理進度如下……」—— 400 字，起承轉合，同事看完一肚子火，覺得很假。
+</p><p><strong>原因</strong></p><p>Gemini 預設「商業書信」模板會用「您」+ 鋪陳。不寫格式限制就跑出這種輸出。
+</p><p><strong>解法</strong></p><p>prompt 格式段明寫「禁用『您』改『你』、每封 ≤ 150 字、結尾必須是 XX 一句話」。如果已經跑出 400 字版本，追問「請縮短到 100 字以內，只保留最重要的一個行動句」。
 </p></section><p data-kind="眉標">(09)</p><h2>離場前 2 題確認你會了</h2><figure data-kind="互動" data-value="CH1-2.html#1"><div class="quiz-item">
 <div class="quiz-q">Q1（概念驗證）：以下哪個 prompt 設計最能確保決議清單的格式固定、可直接複製使用？</div>
 <div class="quiz-opts">

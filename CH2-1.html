@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -656,12 +658,12 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 <div class="outcome-item"><strong>能用 Gemini Notebook 從個人知識庫取出 3 個有引用的查詢結果</strong></div>
 <div class="outcome-item"><strong>能把查詢結果貼進 Gemini</strong>，生成一份可交主管的彙報段落</div>
 <div class="outcome-item"><strong>能走通雙工具串接工作流</strong>，理解兩工具各自的分工定位</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>破題：今天只做一件事</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">兩個工具分開練過了，Day 1 收尾（PRAC1）也用一條規定串過最小版。但要真的拿來交一份月報，還差一次把「規定＋數字、多份來源」完整串起來的動作。今天就補這一步。</p><p><strong>Day 1 收尾的 PRAC1，你已經串過一次最小版</strong>：一條 SOP 規定，Gemini Notebook 查 → Gemini 寫成一則通知。今天把同一套串接流程<strong>完整走一遍</strong>，而且升級兩個地方——用上 CH1-3 剛學的 Gemini Notebook 個人知識庫（多份文件、跨文件查）＋ CH1-4 的 Gemini 數字彙報。所以今天要串的不再是一條規定，而是<strong>規定＋本月數字、跨多份來源</strong>，整合成一份月報。</p><pre data-kind="複製">先想一想今天先問你一件事：
+</div></figure><p data-kind="眉標">(01)</p><h2>破題：今天只做一件事</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">兩個工具分開練過了，Day 1 收尾（PRAC1）也用一條規定串過最小版。但要真的拿來交一份月報，還差一次把「規定＋數字、多份來源」完整串起來的動作。今天就補這一步。</p><p><strong>Day 1 收尾的 PRAC1，你已經串過一次最小版</strong>：一條 SOP 規定，Gemini Notebook 查 → Gemini 寫成一則通知。今天把同一套串接流程<strong>完整走一遍</strong>，而且升級兩個地方——用上 CH1-3 剛學的 Gemini Notebook 個人知識庫（多份文件、跨文件查）＋ CH1-4 的 Gemini 數字彙報。所以今天要串的不再是一條規定，而是<strong>規定＋本月數字、跨多份來源</strong>，整合成一份月報。</p><pre data-kind="複製">先想一想今天先問你一件事：
 「如果主管明天要你交本月倉儲月報，
 你手上有部門 SOP + 本月庫存數據，
 你會先打開哪個工具？做什麼？然後呢？」
 
-不用想太久，說第一個反應就好。</pre><p data-kind="看到">想完看這裡</p><p data-kind="看到">常見回答：「先問 Gemini」「先查 SOP」「不知道從哪開始」。</p><p data-kind="看到">三種答案都合理，但今天要確認一件事——SOP 裡的規定和歷史紀錄，<strong>用 Gemini Notebook 查比直接問 Gemini 準確</strong>，因為 Gemini Notebook 查的是你上傳的檔案，Gemini 沒有那份 SOP。先 Gemini Notebook 取材，再 Gemini 整理——順序定了，今天就照這個順序走一遍。</p><section data-kind="讀完之後"><p>兩工具的分工：查「我自己的檔案」用 Gemini Notebook；整合成段落用 Gemini。順序記住，今天用一個完整情境走通。</p></section><p data-kind="眉標">(02)</p><h2>為什麼要串接，不只用一個工具？</h2><p>這個單元只有一個概念要釐清：<strong>為什麼要串接，而不是只用一個工具？</strong></p><section data-kind="步驟" data-label="1"><h3>A 只用 Gemini</h3><p>讓 Gemini 自己寫月報 → 它沒有你的 SOP 和本月數據，會自己補內容，數字不準。</p></section><section data-kind="步驟" data-label="2"><h3>B 只用 Gemini Notebook</h3><p>查到引用，但它不擅長把資料整理成完整段落，格式需要自己手動。</p></section><section data-kind="步驟" data-label="3"><h3>C 串接（正確做法）</h3><p>Gemini Notebook 取出「有引用來源的事實」，Gemini 把事實整理成「好看的彙報段落」。兩個各做擅長的事。</p></section><section data-kind="讀完之後"><p>串接不是技術，是工作分工。Gemini Notebook 負責「取材有憑據」，Gemini 負責「排版好看」。</p></section><p data-kind="眉標">(03)</p><h2>操作示範：阿翔的倉儲月報<em>（完整走一遍）</em></h2><p><strong>情境</strong>：阿翔是弄一下精選商行的倉儲主管（35 歲）。本月要向主管彙報庫存現況，手上有部門倉儲 SOP + 本月庫存盤點資料。下面把兩個工具完整走一遍，你可以邊看邊跟著做。</p><h3>步驟 1：Gemini Notebook 查詢 3 個引用</h3><pre data-kind="複製">操作 Gemini Notebook打開阿翔的個人知識庫 notebook（已上傳倉儲 SOP + 本月庫存盤點 CSV）
+不用想太久，說第一個反應就好。</pre><section data-kind="看到"><p><strong>想完看這裡</strong></p><p>常見回答：「先問 Gemini」「先查 SOP」「不知道從哪開始」。</p><p>三種答案都合理，但今天要確認一件事——SOP 裡的規定和歷史紀錄，<strong>用 Gemini Notebook 查比直接問 Gemini 準確</strong>，因為 Gemini Notebook 查的是你上傳的檔案，Gemini 沒有那份 SOP。先 Gemini Notebook 取材，再 Gemini 整理——順序定了，今天就照這個順序走一遍。</p></section><section data-kind="讀完之後"><p>兩工具的分工：查「我自己的檔案」用 Gemini Notebook；整合成段落用 Gemini。順序記住，今天用一個完整情境走通。</p></section><p data-kind="眉標">(02)</p><h2>為什麼要串接，不只用一個工具？</h2><p>這個單元只有一個概念要釐清：<strong>為什麼要串接，而不是只用一個工具？</strong></p><section data-kind="步驟" data-label="1"><h3>A 只用 Gemini</h3><p>讓 Gemini 自己寫月報 → 它沒有你的 SOP 和本月數據，會自己補內容，數字不準。</p></section><section data-kind="步驟" data-label="2"><h3>B 只用 Gemini Notebook</h3><p>查到引用，但它不擅長把資料整理成完整段落，格式需要自己手動。</p></section><section data-kind="步驟" data-label="3"><h3>C 串接（正確做法）</h3><p>Gemini Notebook 取出「有引用來源的事實」，Gemini 把事實整理成「好看的彙報段落」。兩個各做擅長的事。</p></section><section data-kind="讀完之後"><p>串接不是技術，是工作分工。Gemini Notebook 負責「取材有憑據」，Gemini 負責「排版好看」。</p></section><p data-kind="眉標">(03)</p><h2>操作示範：阿翔的倉儲月報<em>（完整走一遍）</em></h2><p><strong>情境</strong>：阿翔是弄一下精選商行的倉儲主管（35 歲）。本月要向主管彙報庫存現況，手上有部門倉儲 SOP + 本月庫存盤點資料。下面把兩個工具完整走一遍，你可以邊看邊跟著做。</p><h3>步驟 1：Gemini Notebook 查詢 3 個引用</h3><pre data-kind="複製">操作 Gemini Notebook打開阿翔的個人知識庫 notebook（已上傳倉儲 SOP + 本月庫存盤點 CSV）
 
 三個查詢一次查一個，查完一個先複製暫存一個，再查下一個——不要三個一起問：
 
@@ -678,7 +680,7 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 <a href="assets/datasets/warehouse-monthly-axiang.csv">warehouse-monthly-axiang.csv</a>（本月庫存盤點）
     
 
-</p><p data-kind="看到">Expected Output</p><p data-kind="看到">3 段 Gemini Notebook 回應，每段都有引用標記（角標或文內標記）。</p><p data-kind="看到">例：「安全庫存量＝日均銷量×補貨前置天數×安全係數（暢銷品係數 1.5），低於安全庫存時系統觸發補貨警示、採購須於 2 個工作日內啟動請購【引用：倉儲 SOP〈安全庫存定義〉】。」</p><p data-kind="看到">這 3 段就是你的取材結果，有引用代表查的是你上傳的檔案、不是 AI 自己補的。</p><p data-kind="看到">中文文件 Gemini Notebook 可能回應速度稍慢，正常。若引用標記沒出現，補問一句「請附上引用來源」。</p><figure><img alt="Gemini Notebook 回應裡的小數字就是引用標記，點下去會跳出對應的原文來源" src="assets/screenshots/notebooklm-citation.png"/><figcaption>Gemini Notebook 回應裡的小數字就是引用標記，點下去會跳出對應的原文來源——你要看的是回應文字句尾那排小數字（角標），那就是「有來源」的證據。</figcaption></figure><h3>步驟 1.5：把查詢結果暫存（最容易漏的一步）</h3><p>查到的東西要先搬個地方放好，等下才貼得進 Gemini。這個搬運動作就是雙工具串接的關鍵，原子化拆給你：</p><section data-kind="步驟" data-label="1"><h3>框選 Gemini Notebook 回應全文（含角標）</h3><p>用滑鼠從回應第一個字拖到最後一個字，連句尾的引用角標一起選起來。</p></section><section data-kind="步驟" data-label="2"><h3>複製：<code>Ctrl/Cmd+C</code></h3><p>Windows 按 Ctrl+C、Mac 按 Cmd+C。複製到的是剛剛框選的整段。</p></section><section data-kind="步驟" data-label="3"><h3>開一個空白記事本或 Google 文件</h3><p>當作中繼站。不直接貼進 Gemini，是因為 3 段要先湊齊、也方便回頭檢查。</p></section><section data-kind="步驟" data-label="4"><h3>貼上：<code>Ctrl/Cmd+V</code>，三段之間空一行</h3><p>查一段貼一段，三段都貼進來。段與段之間空一行，等下 Gemini 比較好分辨。三段湊齊，暫存就完成了。</p></section><h3>步驟 2：Gemini 整合成彙報段落</h3><section data-kind="重點"><p><strong>切到 Gemini</strong>＝在瀏覽器開<strong>新分頁</strong>輸入 gemini.google.com，Gemini Notebook 那個分頁先<strong>不要關</strong>——步驟 3 要回去核對引用。</p></section><pre data-kind="複製">打開 Gemini 新分頁 · 貼入 prompt在 Gemini 輸入框，先打角色那兩行，再把暫存的三段貼進來：
+</p><section data-kind="看到"><p><strong>Expected Output</strong></p><p>3 段 Gemini Notebook 回應，每段都有引用標記（角標或文內標記）。</p><p>例：「安全庫存量＝日均銷量×補貨前置天數×安全係數（暢銷品係數 1.5），低於安全庫存時系統觸發補貨警示、採購須於 2 個工作日內啟動請購【引用：倉儲 SOP〈安全庫存定義〉】。」</p><p>這 3 段就是你的取材結果，有引用代表查的是你上傳的檔案、不是 AI 自己補的。</p><p data-kind="看到">中文文件 Gemini Notebook 可能回應速度稍慢，正常。若引用標記沒出現，補問一句「請附上引用來源」。</p></section><figure><img alt="Gemini Notebook 回應裡的小數字就是引用標記，點下去會跳出對應的原文來源" src="assets/screenshots/notebooklm-citation.png"/><figcaption>Gemini Notebook 回應裡的小數字就是引用標記，點下去會跳出對應的原文來源——你要看的是回應文字句尾那排小數字（角標），那就是「有來源」的證據。</figcaption></figure><h3>步驟 1.5：把查詢結果暫存（最容易漏的一步）</h3><p>查到的東西要先搬個地方放好，等下才貼得進 Gemini。這個搬運動作就是雙工具串接的關鍵，原子化拆給你：</p><section data-kind="步驟" data-label="1"><h3>框選 Gemini Notebook 回應全文（含角標）</h3><p>用滑鼠從回應第一個字拖到最後一個字，連句尾的引用角標一起選起來。</p></section><section data-kind="步驟" data-label="2"><h3>複製：<code>Ctrl/Cmd+C</code></h3><p>Windows 按 Ctrl+C、Mac 按 Cmd+C。複製到的是剛剛框選的整段。</p></section><section data-kind="步驟" data-label="3"><h3>開一個空白記事本或 Google 文件</h3><p>當作中繼站。不直接貼進 Gemini，是因為 3 段要先湊齊、也方便回頭檢查。</p></section><section data-kind="步驟" data-label="4"><h3>貼上：<code>Ctrl/Cmd+V</code>，三段之間空一行</h3><p>查一段貼一段，三段都貼進來。段與段之間空一行，等下 Gemini 比較好分辨。三段湊齊，暫存就完成了。</p></section><h3>步驟 2：Gemini 整合成彙報段落</h3><section data-kind="重點"><p><strong>切到 Gemini</strong>＝在瀏覽器開<strong>新分頁</strong>輸入 gemini.google.com，Gemini Notebook 那個分頁先<strong>不要關</strong>——步驟 3 要回去核對引用。</p></section><pre data-kind="複製">打開 Gemini 新分頁 · 貼入 prompt在 Gemini 輸入框，先打角色那兩行，再把暫存的三段貼進來：
 
 角色：你是倉儲主管，要寫一份給上級的本月庫存月報。
 
@@ -687,11 +689,11 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 
 任務：根據這些素材，整理出 3 個本月重點 + 1 個建議行動，
 格式：條列，每點不超過 2 行，主管直接看得懂。
-禁止：不要補充素材裡沒有的數字或情況。</pre><section data-kind="重點"><p>這句「禁止補充」只是精簡版。要更穩，把 <strong>CH1-4 的三句錨定句</strong>（先列欄位＋筆數、只根據檔案沒有就說沒有、逐句標來源）一起貼上。也記得：查核分<strong>驗證期</strong>（設計 prompt 時逐筆核到不亂編）和<strong>量產期</strong>（之後大量跑只抽樣＋高風險必驗）——這種一次性月報屬驗證期，逐筆核。</p></section><figure><img alt="Gemini 輸入框貼入素材後的樣子——角色在上、三段 Gemini Notebook 查詢結果在下，貼好但還沒送出" src="assets/screenshots/gemini-paste.png"/><figcaption>Gemini 輸入框貼入素材後的樣子——角色在上、三段 Gemini Notebook 查詢結果在下，貼好但還沒送出。你要看的是段落之間有空行，確認是「貼進去」不是空白框直接送。</figcaption></figure><p data-kind="看到">Expected Output</p><p data-kind="看到">Gemini 輸出 3 個條列重點 + 1 個建議行動，每條回應都能對回步驟 1 的素材。</p><p data-kind="看到">例：<br/>
+禁止：不要補充素材裡沒有的數字或情況。</pre><section data-kind="重點"><p>這句「禁止補充」只是精簡版。要更穩，把 <strong>CH1-4 的三句錨定句</strong>（先列欄位＋筆數、只根據檔案沒有就說沒有、逐句標來源）一起貼上。也記得：查核分<strong>驗證期</strong>（設計 prompt 時逐筆核到不亂編）和<strong>量產期</strong>（之後大量跑只抽樣＋高風險必驗）——這種一次性月報屬驗證期，逐筆核。</p></section><figure><img alt="Gemini 輸入框貼入素材後的樣子——角色在上、三段 Gemini Notebook 查詢結果在下，貼好但還沒送出" src="assets/screenshots/gemini-paste.png"/><figcaption>Gemini 輸入框貼入素材後的樣子——角色在上、三段 Gemini Notebook 查詢結果在下，貼好但還沒送出。你要看的是段落之間有空行，確認是「貼進去」不是空白框直接送。</figcaption></figure><section data-kind="看到"><p><strong>Expected Output</strong></p><p>Gemini 輸出 3 個條列重點 + 1 個建議行動，每條回應都能對回步驟 1 的素材。</p><p>例：<br/>
       · 3C 周邊本月入庫 1,200、出庫 1,180，庫存天數 18 天，週轉正常。<br/>
       · 食品飲料盤損 -15（全品項最大），帳面與實盤有落差，建議優先複查。<br/>
       · 服飾配件庫存天數 88 天、出庫僅 300，明顯滯銷。<br/>
-      建議：服飾配件週轉過慢、佔倉壓資金，建議本週與業務確認是否促銷或調整進貨。</p><p data-kind="看到">「禁止補充素材裡沒有的數字」這行很重要——驗證方式：對比步驟 1 素材，找不到來源的那句，就是 Gemini 自己補的。</p><h3>步驟 3：確認 + 調整</h3><pre data-kind="複製">快速確認一下看 Gemini 輸出的每一條，對比步驟 1 的 3 段素材：
+      建議：服飾配件週轉過慢、佔倉壓資金，建議本週與業務確認是否促銷或調整進貨。</p><p data-kind="看到">「禁止補充素材裡沒有的數字」這行很重要——驗證方式：對比步驟 1 素材，找不到來源的那句，就是 Gemini 自己補的。</p></section><h3>步驟 3：確認 + 調整</h3><pre data-kind="複製">快速確認一下看 Gemini 輸出的每一條，對比步驟 1 的 3 段素材：
   → 每條都能找到對應素材 ✓
   → 發現有一條 Gemini 用「建議」語氣補了額外推論 → 追問：「這條的依據是哪份資料？」
      Gemini 回「根據常見庫存管理實務…」→ 這就是 AI 自己補的，不是阿翔的資料
@@ -731,7 +733,7 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 例：
   · 「Gemini Notebook 的引用標記我之前一直沒點，今天才知道可以對回原文」
   · 「原來要先查完再貼進 Gemini，不是直接叫 Gemini 去查」
-  · 「Gemini 輸出有一條是它自己補的，我後來刪掉了」</pre><p data-kind="看到">收尾</p><p data-kind="看到">今天走完了。兩個工具你都碰過、串接流程你也走通一次了。</p><p data-kind="看到">接下來把今天這個流程，寫成你下週在部門可以試的一個案例——不用想太複雜，就是「我要準備什麼報告 / 我手上有哪些資料 / 我想試試看串接」。</p><p data-kind="眉標">(06)</p><h2>本單元素材與驗收</h2><p>這個單元不需要新素材，直接沿用你在 CH1-3、CH1-4 已經建好的資料。如果那兩個單元還沒做完，用上面步驟 1 提供的阿翔示範檔（倉儲 SOP + 庫存盤點 CSV）跟著走也可以。</p><p data-kind="看到">你會用到的素材（沿用前面單元）</p><table>
+  · 「Gemini 輸出有一條是它自己補的，我後來刪掉了」</pre><section data-kind="看到"><p><strong>收尾</strong></p><p>今天走完了。兩個工具你都碰過、串接流程你也走通一次了。</p><p>接下來把今天這個流程，寫成你下週在部門可以試的一個案例——不用想太複雜，就是「我要準備什麼報告 / 我手上有哪些資料 / 我想試試看串接」。</p></section><p data-kind="眉標">(06)</p><h2>本單元素材與驗收</h2><p>這個單元不需要新素材，直接沿用你在 CH1-3、CH1-4 已經建好的資料。如果那兩個單元還沒做完，用上面步驟 1 提供的阿翔示範檔（倉儲 SOP + 庫存盤點 CSV）跟著走也可以。</p><section data-kind="看到"><p><strong>你會用到的素材（沿用前面單元）</strong></p><table>
 <thead>
 <tr><th>來源</th><th>內容</th><th>用途</th></tr>
 </thead>
@@ -747,11 +749,11 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 <td>步驟 2 Gemini 整合對象</td>
 </tr>
 </tbody>
-</table><p data-kind="看到"><strong>前提</strong>：CH1-3 知識庫至少有 2 份可查的工作文件、CH1-4 至少完成一次彙報初稿練習。還沒做完也沒關係，用上面步驟 1 的阿翔示範檔就能跟上。</p><p data-kind="看到">驗收標準</p><p data-kind="看到">完成 Gemini Notebook 查詢，且每條有引用標記
-</p><p data-kind="看到">把查詢結果貼入 Gemini（而不是直接叫 Gemini 自己生成）
-</p><p data-kind="看到">Gemini 輸出中能對應到查詢素材的至少 2 條（不需全部）
+</table><p><strong>前提</strong>：CH1-3 知識庫至少有 2 份可查的工作文件、CH1-4 至少完成一次彙報初稿練習。還沒做完也沒關係，用上面步驟 1 的阿翔示範檔就能跟上。</p></section><section data-kind="看到"><p><strong>驗收標準</strong></p><p>完成 Gemini Notebook 查詢，且每條有引用標記
+</p><p>把查詢結果貼入 Gemini（而不是直接叫 Gemini 自己生成）
+</p><p>Gemini 輸出中能對應到查詢素材的至少 2 條（不需全部）
 
-</p><p data-kind="看到"><strong>完成 2 個步驟就算過</strong>（不要求輸出精緻，流程走通優先）</p><p data-kind="眉標">(07)</p><h2>商業情境案例</h2><p><strong>主角</strong>：阿翔，弄一下精選商行倉儲主管，35 歲，管 1 個倉、3 個兼職助理，每月要向採購部主管提交庫存月報。</p><p><strong>情境</strong>：6 月底，阿翔要準備 6 月庫存月報。手上有兩份資料：</p><ol>
+</p><p><strong>完成 2 個步驟就算過</strong>（不要求輸出精緻，流程走通優先）</p></section><p data-kind="眉標">(07)</p><h2>商業情境案例</h2><p><strong>主角</strong>：阿翔，弄一下精選商行倉儲主管，35 歲，管 1 個倉、3 個兼職助理，每月要向採購部主管提交庫存月報。</p><p><strong>情境</strong>：6 月底，阿翔要準備 6 月庫存月報。手上有兩份資料：</p><ol>
 <li><strong>倉儲 SOP</strong>：上傳在 Gemini Notebook 的個人知識庫裡，裡面有安全庫存定義（係數公式）、盤點步驟與差異處理、補貨請購流程。</li>
 <li><strong>6 月庫存盤點表</strong>：也在同一個知識庫，記錄各品項出入庫狀況和結餘。</li>
 </ol><p><strong>他要做的事</strong>：用 Gemini Notebook 查 3 個彙報要用到的點（規定 / 本月狀況 / 有沒有異常），把查詢結果貼進 Gemini，讓 Gemini 整理成 3 個重點 + 1 個建議。最後確認每條都有資料根據，不是 AI 自己補的。</p><p data-kind="眉標">(08)</p><h2>動手練習題</h2><p><strong>題目</strong>：用你 CH1-3 建的個人知識庫 + CH1-4 的彙報場景，跑完串接三步：Gemini Notebook 查詢取材 → Gemini 整合成段落 → 快速確認。</p><p><strong>預期成果</strong>：</p><ul>
@@ -771,42 +773,33 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 <div class="fill-row"><div class="fill-key">▶ 實際寫 prompt</div><div class="fill-blank" contenteditable="true" data-ph="把上面查到的當素材，寫一段給 Gemini 的 prompt…"></div></div>
 </div></figure><section data-kind="讀完之後"><p>寫完上半（計畫）＋跑完下半（第一步），你帶走的不只是想法，是<strong>一個已經開頭、下週接著做完就行的工作流</strong>。</p></section><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p>01叫 Gemini 直接查資料，跳過 Gemini Notebook
 
-錯誤現象
-你把 SOP 和盤點 CSV 直接上傳給 Gemini，叫它「根據這份資料整理月報」，完全跳過 Gemini Notebook。
+</p><p><strong>錯誤現象</strong></p><p>你把 SOP 和盤點 CSV 直接上傳給 Gemini，叫它「根據這份資料整理月報」，完全跳過 Gemini Notebook。
 
 
-原因
-Gemini 也能上傳文件，你一時沒意識到兩者差異在哪。Gemini 讀文件沒有引用標記，生成的內容不容易判斷哪句是文件裡有的、哪句是 Gemini 自己補的。
+</p><p><strong>原因</strong></p><p>Gemini 也能上傳文件，你一時沒意識到兩者差異在哪。Gemini 讀文件沒有引用標記，生成的內容不容易判斷哪句是文件裡有的、哪句是 Gemini 自己補的。
 
 
-解法
-查「自己檔案裡有沒有這個規定 / 這個數字」，用 Gemini Notebook——引用標記讓你能確認來源。整理成段落才用 Gemini。不是 Gemini 不能用，是用對地方。
+</p><p><strong>解法</strong></p><p>查「自己檔案裡有沒有這個規定 / 這個數字」，用 Gemini Notebook——引用標記讓你能確認來源。整理成段落才用 Gemini。不是 Gemini 不能用，是用對地方。
 
 </p></section><section data-kind="重點"><p>02Gemini Notebook 查詢結果沒複製就關視窗
 
-錯誤現象
-你在 Gemini Notebook 查完 3 個問題，覺得「看一下就好」，沒有複製結果就切到 Gemini，結果 Gemini prompt 裡的素材是你憑記憶打的，不是 Gemini Notebook 的原話。
+</p><p><strong>錯誤現象</strong></p><p>你在 Gemini Notebook 查完 3 個問題，覺得「看一下就好」，沒有複製結果就切到 Gemini，結果 Gemini prompt 裡的素材是你憑記憶打的，不是 Gemini Notebook 的原話。
 
 
-原因
-你不習慣「複製 → 貼上」這個中間步驟，以為查完直接問 Gemini 就能工作。
+</p><p><strong>原因</strong></p><p>你不習慣「複製 → 貼上」這個中間步驟，以為查完直接問 Gemini 就能工作。
 
 
-解法
-步驟 1 結束後，先把 3 段查詢結果複製進記事本或空白 Google 文件暫存，確認貼妥再切到 Gemini。步驟之間的暫存不是多此一舉，是確保 Gemini 用的是有引用的素材、不是你的記憶。
+</p><p><strong>解法</strong></p><p>步驟 1 結束後，先把 3 段查詢結果複製進記事本或空白 Google 文件暫存，確認貼妥再切到 Gemini。步驟之間的暫存不是多此一舉，是確保 Gemini 用的是有引用的素材、不是你的記憶。
 
 </p></section><section data-kind="重點"><p>03Gemini 輸出有一條「感覺對」，沒確認就直接交
 
-錯誤現象
-Gemini 輸出 4 條重點，看起來都合理，你就直接存起來當月報。其中有 1 條是「根據常見管理實務，建議維持安全庫存 2 倍緩衝」——這條 SOP 裡沒有，是 Gemini 補的。
+</p><p><strong>錯誤現象</strong></p><p>Gemini 輸出 4 條重點，看起來都合理，你就直接存起來當月報。其中有 1 條是「根據常見管理實務，建議維持安全庫存 2 倍緩衝」——這條 SOP 裡沒有，是 Gemini 補的。
 
 
-原因
-Gemini 補充的句子語氣流暢、「聽起來合理」，你沒意識到它是推論而非文件裡的規定。交出去後主管問「哪條 SOP 寫的」，答不出來。
+</p><p><strong>原因</strong></p><p>Gemini 補充的句子語氣流暢、「聽起來合理」，你沒意識到它是推論而非文件裡的規定。交出去後主管問「哪條 SOP 寫的」，答不出來。
 
 
-解法
-每條輸出對應回步驟 1 的查詢結果——能找到對應素材的才留，找不到來源的標「待確認」或直接刪。不是說 AI 補的一定錯，是<strong>你交出去的東西你要能確認</strong>。
+</p><p><strong>解法</strong></p><p>每條輸出對應回步驟 1 的查詢結果——能找到對應素材的才留，找不到來源的標「待確認」或直接刪。不是說 AI 補的一定錯，是<strong>你交出去的東西你要能確認</strong>。
 
 </p></section><p data-kind="眉標">(10)</p><h2>檢核題 2 條</h2><figure data-kind="互動" data-value="CH2-1.html#1"><div class="quiz-item">
 <div class="quiz-q">Q1（概念驗證）：用 Gemini Notebook 查詢後，把結果貼進 Gemini 整合成段落。<strong>這樣做的主要目的是什麼？</strong></div>

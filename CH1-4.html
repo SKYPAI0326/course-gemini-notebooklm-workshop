@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -661,7 +663,7 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <div class="outcome-item"><strong>能上傳資料生出初稿</strong>：用主版 Prompt 讓 Gemini 從 CSV 整理出符合月報格式的 3 重點 + 1 建議</div>
 <div class="outcome-item"><strong>能確認數字可追溯</strong>：每條重點的數字都能在原始資料欄位中找到對應，追問 Gemini 計算過程</div>
 <div class="outcome-item"><strong>能調整輸出格式</strong>：在同一對話中直接要求換表格、改條數、調語氣，不重新上傳資料</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>破題 — 你現在怎麼整理資料給主管？</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">手動複製貼上、自己寫條列文字，平均花 1 小時。今天要學的只有一件事：把資料給 Gemini，讓它幫你整理成主管要看的格式，你只需要確認數字對不對。</p><section data-kind="步驟" data-label="1"><h3>先想一想：</h3></section><section data-kind="重點"><p>❓
+</div></figure><p data-kind="眉標">(01)</p><h2>破題 — 你現在怎麼整理資料給主管？</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">手動複製貼上、自己寫條列文字，平均花 1 小時。今天要學的只有一件事：把資料給 Gemini，讓它幫你整理成主管要看的格式，你只需要確認數字對不對。</p><section data-kind="步驟" data-label="1"><h3>先想一想：</h3></section><section data-kind="重點"><p>❓
 「你每個月都要整理資料給主管看——你現在的做法是什麼？」
 </p></section><p>可能你現在的做法是：手動複製貼上、Excel 自己算、或請同事幫忙整理。這些做法都沒問題，但有個更快的路：<strong>把資料給 Gemini，讓它幫你整理出主管想看的格式</strong>。
 </p><section data-kind="步驟" data-label="2"><h3>今天要學的事情只有一件：</h3></section><section data-kind="重點"><p>→
@@ -671,22 +673,22 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 Gemini 免費版支援上傳 CSV / Excel / PDF。上傳前確認檔案不包含薪資明細、個人身分資料等敏感內容（公司規定）。
 </p></section><h3>步驟 2：第一個 prompt——生出初稿</h3><pre data-kind="複製">凱倫的 Prompt
     根據這份資料，用條列方式整理出 3 個本月重點 + 1 個建議行動，格式是給主管看的月報彙報。語氣簡短，每條一行，不要寫背景說明。
-  </pre><p data-kind="看到">Gemini 大概會回（示意）</p><p data-kind="看到"><strong>本月重點</strong></p><ol>
+  </pre><section data-kind="看到"><p><strong>Gemini 大概會回（示意）</strong></p><p><strong>本月重點</strong></p><ol>
 <li>本月總銷售 193.5 萬元、總毛利 41.8 萬元，其中 3C 周邊營收與毛利最高（毛利 10.08 萬元）。</li>
 <li>美妝保養毛利率最高，達 45%（銷售 18 萬、毛利 8.1 萬），是本月獲利效率最佳的品項。</li>
 <li>食品飲料、服飾配件被標為異常，毛利率僅 16%、15%，拉低整體獲利。</li>
-</ol><p data-kind="看到"><strong>建議行動</strong></p><ul>
+</ol><p><strong>建議行動</strong></p><ul>
 <li>針對食品飲料、服飾配件查進貨成本與銷貨折扣，找出毛利偏低的主因。</li>
-</ul><p data-kind="看到">實際輸出每次略有差異，數字從 CSV 資料來。凱倫現在要做一件事：對照原始 CSV，確認每條數字是不是真的在資料裡找得到。</p><section data-kind="重點"><p><strong>毛利率</strong>＝賺的錢佔銷售額的比例（毛利 ÷ 銷售金額），數字越高越賺。<br/><strong>成本率</strong>＝成本佔銷售額的比例（成本 ÷ 銷售金額），數字越高越吃掉利潤。<br/><strong>個百分點（pp）</strong>＝兩個百分比相減的差。例：18% 比上月的 22% 低「4 個百分點」，不是「低 4%」。</p></section><h3>步驟 3：確認數字來自資料，不是 Gemini 推算</h3><p>這是最重要的步驟，也是最容易被跳過的步驟。</p><p>凱倫的確認動作：打開原始 CSV（用 Excel 或 Google 試算表打開那個 .csv 檔），逐條對回資料——<br/>・「美妝毛利率 45%」是<strong>算出來的</strong>：毛利 81,000 ÷ 銷售 180,000 = 45%，算式對得起來 ✓<br/>・「食品飲料、服飾配件異常」→ CSV 的「是否異常」欄正好標「是」✓<br/>・「總銷售 193.5 萬」→ 七個品項的銷售金額加總 = 1,935,000 ✓<br/>三條都對得回 CSV，初稿可以放心用。</p><p><strong>更要小心的是 Gemini「自己補的」數字</strong>：這份 CSV <strong>只有一個月、也沒有「預算」欄</strong>。如果初稿冒出「較上月降 X 個百分點」「超出預算 X%」這種——你的資料裡根本沒有上月、也沒有預算，那就是 Gemini 憑空補的，刪掉，或補問它依據：</p><pre data-kind="複製">凱倫追問（確認「算出來的」數字）
+</ul><p data-kind="看到">實際輸出每次略有差異，數字從 CSV 資料來。凱倫現在要做一件事：對照原始 CSV，確認每條數字是不是真的在資料裡找得到。</p></section><section data-kind="重點"><p><strong>毛利率</strong>＝賺的錢佔銷售額的比例（毛利 ÷ 銷售金額），數字越高越賺。<br/><strong>成本率</strong>＝成本佔銷售額的比例（成本 ÷ 銷售金額），數字越高越吃掉利潤。<br/><strong>個百分點（pp）</strong>＝兩個百分比相減的差。例：18% 比上月的 22% 低「4 個百分點」，不是「低 4%」。</p></section><h3>步驟 3：確認數字來自資料，不是 Gemini 推算</h3><p>這是最重要的步驟，也是最容易被跳過的步驟。</p><p>凱倫的確認動作：打開原始 CSV（用 Excel 或 Google 試算表打開那個 .csv 檔），逐條對回資料——<br/>・「美妝毛利率 45%」是<strong>算出來的</strong>：毛利 81,000 ÷ 銷售 180,000 = 45%，算式對得起來 ✓<br/>・「食品飲料、服飾配件異常」→ CSV 的「是否異常」欄正好標「是」✓<br/>・「總銷售 193.5 萬」→ 七個品項的銷售金額加總 = 1,935,000 ✓<br/>三條都對得回 CSV，初稿可以放心用。</p><p><strong>更要小心的是 Gemini「自己補的」數字</strong>：這份 CSV <strong>只有一個月、也沒有「預算」欄</strong>。如果初稿冒出「較上月降 X 個百分點」「超出預算 X%」這種——你的資料裡根本沒有上月、也沒有預算，那就是 Gemini 憑空補的，刪掉，或補問它依據：</p><pre data-kind="複製">凱倫追問（確認「算出來的」數字）
     「美妝毛利率 45%」是從資料的哪幾個欄位算出來的？請列出計算過程。
-  </pre><p data-kind="看到">Gemini 大概會回（示意）</p><p data-kind="看到">美妝保養的毛利欄為 81,000、銷售金額欄為 180,000，毛利率 = 81,000 ÷ 180,000 = 45%。</p><p data-kind="看到">能列出計算過程、數字又能在 CSV 核實，這條才算可信。如果它回「依趨勢推估」「參考業界」或說不出計算依據，這條就刪掉或自己算。</p><h3>步驟 4：格式調整</h3><p>主管說他想要表格格式，不要條列。凱倫直接說：</p><pre data-kind="複製">凱倫的格式調整 Prompt
+  </pre><section data-kind="看到"><p><strong>Gemini 大概會回（示意）</strong></p><p>美妝保養的毛利欄為 81,000、銷售金額欄為 180,000，毛利率 = 81,000 ÷ 180,000 = 45%。</p><p data-kind="看到">能列出計算過程、數字又能在 CSV 核實，這條才算可信。如果它回「依趨勢推估」「參考業界」或說不出計算依據，這條就刪掉或自己算。</p></section><h3>步驟 4：格式調整</h3><p>主管說他想要表格格式，不要條列。凱倫直接說：</p><pre data-kind="複製">凱倫的格式調整 Prompt
     把上面的 3 個重點改成表格，欄位是：項目 / 數字 / 說明。
-  </pre><p data-kind="看到">Gemini 大概會回（示意）</p><table>
+  </pre><section data-kind="看到"><p><strong>Gemini 大概會回（示意）</strong></p><table>
 <tr><th>項目</th><th>數字</th><th>說明</th></tr>
 <tr><td>本月總銷售</td><td>193.5 萬</td><td>七品項加總，總毛利 41.8 萬</td></tr>
 <tr><td>最高毛利率</td><td>美妝 45%</td><td>獲利效率最佳</td></tr>
 <tr><td>異常品項</td><td>食品飲料 16%、服飾配件 15%</td><td>毛利偏低、拉低整體，待查</td></tr>
-</table><p data-kind="看到">實際輸出每次略有差異。換成表格格式大概一秒鐘。</p><p data-kind="眉標">(03)</p><h2>Prompt 拆解 — 3 個模板 + 防 AI 亂編的錨定句</h2><p>把剛才示範用的 prompt 攤開，說清楚「為什麼這樣寫」和「遇到問題怎麼辦」。</p><h3>主版 Prompt（生初稿）</h3><pre data-kind="複製">主版 Prompt 模板
+</table><p data-kind="看到">實際輸出每次略有差異。換成表格格式大概一秒鐘。</p></section><p data-kind="眉標">(03)</p><h2>Prompt 拆解 — 3 個模板 + 防 AI 亂編的錨定句</h2><p>把剛才示範用的 prompt 攤開，說清楚「為什麼這樣寫」和「遇到問題怎麼辦」。</p><h3>主版 Prompt（生初稿）</h3><pre data-kind="複製">主版 Prompt 模板
     根據這份資料，用條列方式整理出 3 個本月重點 + 1 個建議行動，格式是給主管看的月報彙報。語氣簡短，每條一行，不要寫背景說明。
   </pre><p><strong>為什麼要說「根據這份資料」</strong>：讓 Gemini 明白它只能從你上傳的資料整理，不能自己補充外部知識。不加這句，Gemini 有時候會把業界趨勢混進來。</p><p><strong>為什麼說「3 個重點 + 1 個建議」</strong>：限定數量，Gemini 不會給你 10 條讓你自己篩。主管版彙報控制在 3–5 條是安全範圍。</p><p><strong>為什麼說「不要寫背景說明」</strong>：Gemini 預設會加很多鋪墊語，主管不需要。這句話可以幫你省 2/3 的字數。</p><h3>確認數字 Prompt（追溯）</h3><pre data-kind="複製">追溯數字的 Prompt 模板
     第 [N] 條「[數字]」是從資料的哪個欄位算出來的？請列出計算過程。
@@ -716,13 +718,12 @@ Gemini 免費版支援上傳 CSV / Excel / PDF。上傳前確認檔案不包含�
       <a href="assets/datasets/procurement-monthly-caizhen.csv">procurement-monthly-caizhen.csv</a>（採購·采蓁）
     
 
-</p><section data-kind="重點"><p><strong>SKU</strong>＝每一種商品的獨立編號，一個顏色一個尺寸就是一個 SKU。<br/><strong>GMV</strong>＝平台上所有成交訂單的總金額（不扣成本），看整體賣了多少就看這個。</p></section><h3>上機流程（按步驟做）</h3><section data-kind="步驟" data-label="1"><h3>上傳資料</h3><p>自己的資料或課程範例 Dataset，拖進 Gemini 對話框</p></section><section data-kind="步驟" data-label="2"><h3>貼主版 Prompt，生出初稿</h3><p>複製剛才的主版 Prompt 模板，送出</p></section><section data-kind="步驟" data-label="3"><h3>對照原始資料，確認 3 條重點的數字來源</h3><p>打開 CSV，每條數字找到對應欄位</p></section><section data-kind="步驟" data-label="4"><h3>發現有一條對不起來 → 貼追溯 Prompt</h3><p>問 Gemini 計算過程；說不出來就刪掉或標「待查」</p></section><section data-kind="步驟" data-label="5"><h3>嘗試格式調整</h3><p>改表格，或把 3 條改成 5 條，任選一個</p></section><h3>上機目標驗收卡（自己打勾）</h3><p data-kind="看到">離場前確認</p><p data-kind="看到">已上傳資料
-</p><p data-kind="看到">已生出含 3 重點 + 1 建議的初稿
-</p><p data-kind="看到">3 條數字都確認可以在原始資料裡找到（或刪掉找不到的）
-</p><p data-kind="看到">嘗試過至少 1 次格式調整
+</p><section data-kind="重點"><p><strong>SKU</strong>＝每一種商品的獨立編號，一個顏色一個尺寸就是一個 SKU。<br/><strong>GMV</strong>＝平台上所有成交訂單的總金額（不扣成本），看整體賣了多少就看這個。</p></section><h3>上機流程（按步驟做）</h3><section data-kind="步驟" data-label="1"><h3>上傳資料</h3><p>自己的資料或課程範例 Dataset，拖進 Gemini 對話框</p></section><section data-kind="步驟" data-label="2"><h3>貼主版 Prompt，生出初稿</h3><p>複製剛才的主版 Prompt 模板，送出</p></section><section data-kind="步驟" data-label="3"><h3>對照原始資料，確認 3 條重點的數字來源</h3><p>打開 CSV，每條數字找到對應欄位</p></section><section data-kind="步驟" data-label="4"><h3>發現有一條對不起來 → 貼追溯 Prompt</h3><p>問 Gemini 計算過程；說不出來就刪掉或標「待查」</p></section><section data-kind="步驟" data-label="5"><h3>嘗試格式調整</h3><p>改表格，或把 3 條改成 5 條，任選一個</p></section><h3>上機目標驗收卡（自己打勾）</h3><section data-kind="看到"><p><strong>離場前確認</strong></p><p>已上傳資料
+</p><p>已生出含 3 重點 + 1 建議的初稿
+</p><p>3 條數字都確認可以在原始資料裡找到（或刪掉找不到的）
+</p><p>嘗試過至少 1 次格式調整
 
-
-</p><section data-kind="重點"><p>→
+</p></section><section data-kind="重點"><p>→
 <strong>卡住時的對策</strong>：(1) 沒有月報可以上傳 → 用 Starter Kit 裡對應你部門的 dataset (2) 覺得「數字差不多就好」→ 不行，要找得到原始欄位才算數 (3) Gemini 回「根據業界趨勢…」→ 在 prompt 加上「根據這份資料」限制詞，重新送一次 (4) 一次貼太多欄位、Gemini 看不懂 → 先只傳一張工作表，或刪到只留必要欄位
 </p></section><p data-kind="眉標">(05)</p><h2>驗收 — 數字可追溯 + 知道哪些是 Gemini 補充的</h2><p>兩件事確認：</p><h3>確認 1：數字可追溯</h3><p>看你自己的初稿，問自己一句話：</p><section data-kind="重點"><p>❓
 「這 3 條重點的每個數字，我現在能不能打開資料直接找到它在哪？」
@@ -740,7 +741,7 @@ Gemini 免費版支援上傳 CSV / Excel / PDF。上傳前確認檔案不包含�
 </div></figure><h3>再練一種：抓出「算錯的」衍生數字</h3><p>上面練的是「對不對得到欄位」。還有一種更隱蔽的錯：數字<strong>對得到欄位、卻算錯了</strong>——尤其是比率、平均這種「Gemini 自己算出來」的衍生數字。</p><p>凱倫的 CSV，3C 周邊這個月：銷售金額 560,000、毛利 100,800。Gemini 初稿寫了這條：</p><pre data-kind="複製">Gemini 初稿（其中一條）3C 周邊毛利率 28%，為各品類最高，建議擴大進貨。</pre><p><strong>毛利率 = 毛利 ÷ 銷售金額。</strong>自己按一下計算機，這個 28% 對嗎？先算，再展開。</p><details><summary>查看答案</summary><p><strong>28% 是錯的。</strong>正確：100,800 ÷ 560,000 = <strong>18%</strong>。數字的材料（毛利、銷售）都對得到欄位，但 Gemini 把比率<strong>算錯了</strong>，還順著錯的數字下了「各品類最高、建議擴大進貨」的結論——整條都歪了。</p><p><strong>怎麼抓</strong>：凡是比率、平均、成長率這種「算出來的」數字，別照單全收——自己按計算機核一次，或用追溯 prompt 叫 Gemini「列出這個數字的計算過程」；它說不清楚，就是掰的。回到上面的追溯表，把你初稿裡每個「算出來」的數字也核一遍。</p></details><h3>確認 2：知道哪些部分是 Gemini 補充的</h3><p>Gemini 有時候不只整理數字，還會加說明、補背景、推測原因。這些說明不一定錯，但來自 Gemini 的推測，不是來自你的資料。</p><p>回頭看初稿，把「這條 Gemini 加進來的補充說明」和「這條是從我資料裡整理出來的」分開——可以在旁邊做個記號，讓自己知道要確認什麼再交出去。</p><h3>別誤會：你不用每次都查到死</h3><p>看到這裡可能會想：每個數字都要追、每條都要核，那 AI 到底幫我省了什麼？關鍵是<strong>把查核分成兩個時機</strong>，不是每次都從頭查：</p><ul>
 <li><strong>設計 prompt 時（驗證期）</strong>：拿 3–5 筆你已經知道答案的資料試跑、逐筆對照，把 prompt（含上面三句錨定句）調到不再亂編。像 Excel 公式先在前幾列驗對，對了才往下拉。</li>
 <li><strong>大量跑時（量產期）</strong>：prompt 驗過了就放心套，只做「抽樣」抽幾筆 ＋ <strong>高風險數字必驗</strong>。</li>
-</ul><p><strong>什麼算高風險？</strong>對外發布、報價、財務金額——錯了責任在你，這些不抽樣、逐一查。其餘大量、重複、內部參考的，抽幾筆確認即可。</p><section data-kind="讀完之後"><p>把力氣花在前期把 prompt 調對，後面才能大量放心跑——查核是前期投資，不是每次都繳的稅。</p></section><p data-kind="導言">接下一步</p><p data-kind="導言">這份確認過數字的初稿，下一步（CH2-1）會搭配你在 Gemini Notebook（原名 NotebookLM） 查到的、帶來源出處的資料，串成一份能交差又查得到依據的完整彙報。</p><p data-kind="眉標">(06)</p><h2>練習資料與故障排除</h2><p><strong>需要的帳號</strong>：Gemini 免費版（任一 Google 帳號，本單元用不到付費版 Google AI Pro）。上傳公司資料前，先確認公司對外部 AI 工具的資料政策——建議用去識別化或範例資料來練。</p><p>課程提供 5 個部門各 1 份月報 CSV（本單元前面的素材區可下載），挑你部門那一份來練：財務（凱倫）、業務（小李）、電商（怡君）、倉儲（阿翔）、採購（采蓁）。每份都藏了至少一個「要算一下才看得出來」的數字（例：毛利率 = 毛利 ÷ 銷售金額），正好拿來練追溯計算。</p><h3>故障排除（3 條）</h3><table>
+</ul><p><strong>什麼算高風險？</strong>對外發布、報價、財務金額——錯了責任在你，這些不抽樣、逐一查。其餘大量、重複、內部參考的，抽幾筆確認即可。</p><section data-kind="讀完之後"><p>把力氣花在前期把 prompt 調對，後面才能大量放心跑——查核是前期投資，不是每次都繳的稅。</p></section><p data-kind="眉標">接下一步</p><p data-kind="導言">這份確認過數字的初稿，下一步（CH2-1）會搭配你在 Gemini Notebook（原名 NotebookLM） 查到的、帶來源出處的資料，串成一份能交差又查得到依據的完整彙報。</p><p data-kind="眉標">(06)</p><h2>練習資料與故障排除</h2><p><strong>需要的帳號</strong>：Gemini 免費版（任一 Google 帳號，本單元用不到付費版 Google AI Pro）。上傳公司資料前，先確認公司對外部 AI 工具的資料政策——建議用去識別化或範例資料來練。</p><p>課程提供 5 個部門各 1 份月報 CSV（本單元前面的素材區可下載），挑你部門那一份來練：財務（凱倫）、業務（小李）、電商（怡君）、倉儲（阿翔）、採購（采蓁）。每份都藏了至少一個「要算一下才看得出來」的數字（例：毛利率 = 毛利 ÷ 銷售金額），正好拿來練追溯計算。</p><h3>故障排除（3 條）</h3><table>
 <thead>
 <tr><th>現象</th><th>原因</th><th>解法</th></tr>
 </thead>
@@ -802,49 +803,40 @@ Gemini 免費版支援上傳 CSV / Excel / PDF。上傳前確認檔案不包含�
 <li>3 條重點的數字來源都確認過，能指出在原始資料的哪個欄位</li>
 <li>至少完成 1 次格式調整</li>
 <li>不確定某條數字的來源時，用過追溯確認版 Prompt 或把那條刪掉</li>
-</ul><h3>完成的樣子（財務凱倫版表格示範）</h3><p data-kind="看到">凱倫的格式調整後初稿（示意）</p><table>
+</ul><h3>完成的樣子（財務凱倫版表格示範）</h3><section data-kind="看到"><p><strong>凱倫的格式調整後初稿（示意）</strong></p><table>
 <tr><th>項目</th><th>數字</th><th>說明</th></tr>
 <tr><td>本月總銷售</td><td>193.5 萬</td><td>七品項加總，總毛利 41.8 萬</td></tr>
 <tr><td>最高毛利率</td><td>美妝 45%</td><td>獲利效率最佳</td></tr>
 <tr><td>異常品項</td><td>食品飲料 16%、服飾配件 15%</td><td>毛利偏低、拉低整體，待查</td></tr>
-</table><p data-kind="看到"><strong>建議行動</strong>：針對食品飲料、服飾配件查進貨成本與銷貨折扣，找出毛利偏低的主因。</p><p data-kind="看到">每條數字都對得回 CSV：「總銷售 193.5 萬」是七品項加總，「美妝毛利率 45%」是「毛利欄 ÷ 銷售金額欄」算出來的（81,000÷180,000），Gemini 能說出計算過程；異常品項直接看 CSV 的「是否異常」欄。</p><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p>01 沒有限制詞，Gemini 混入業界趨勢
+</table><p><strong>建議行動</strong>：針對食品飲料、服飾配件查進貨成本與銷貨折扣，找出毛利偏低的主因。</p><p data-kind="看到">每條數字都對得回 CSV：「總銷售 193.5 萬」是七品項加總，「美妝毛利率 45%」是「毛利欄 ÷ 銷售金額欄」算出來的（81,000÷180,000），Gemini 能說出計算過程；異常品項直接看 CSV 的「是否異常」欄。</p></section><p data-kind="眉標">(09)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p>01 沒有限制詞，Gemini 混入業界趨勢
 
-現象
-你的 Prompt 直接問「整理出 3 個本月重點」，Gemini 生出「根據電商行業 Q3 趨勢，轉換率普遍下滑…」，但這個數字其實跟你上傳的資料無關。你看了覺得「好像蠻像的就放著」，主管問「這個趨勢是哪來的？」你答不上來。
-
-
-原因
-Gemini 預設會用它自己的知識庫補充說明，沒有限制就會混進來。
+</p><p><strong>現象</strong></p><p>你的 Prompt 直接問「整理出 3 個本月重點」，Gemini 生出「根據電商行業 Q3 趨勢，轉換率普遍下滑…」，但這個數字其實跟你上傳的資料無關。你看了覺得「好像蠻像的就放著」，主管問「這個趨勢是哪來的？」你答不上來。
 
 
-解法
-Prompt 開頭加「根據這份資料」或「僅根據這份上傳的資料」——Gemini 看到這句話就知道不要補充外部知識。加完重新送一次，多出來的業界趨勢就會消失。
+</p><p><strong>原因</strong></p><p>Gemini 預設會用它自己的知識庫補充說明，沒有限制就會混進來。
+
+
+</p><p><strong>解法</strong></p><p>Prompt 開頭加「根據這份資料」或「僅根據這份上傳的資料」——Gemini 看到這句話就知道不要補充外部知識。加完重新送一次，多出來的業界趨勢就會消失。
 
 </p></section><section data-kind="重點"><p>02 跳過數字核實，直接把初稿拿去用
 
-現象
-Gemini 給了一份看起來合理的初稿，你沒有對照原始資料，直接複製貼上寄給主管。主管問「你寫的『食品飲料較上月下滑』是跟哪個月比的？」你打開 CSV 才發現——資料只有這一個月、根本沒有上月可比，這句是 Gemini 自己補的，你答不出來。
+</p><p><strong>現象</strong></p><p>Gemini 給了一份看起來合理的初稿，你沒有對照原始資料，直接複製貼上寄給主管。主管問「你寫的『食品飲料較上月下滑』是跟哪個月比的？」你打開 CSV 才發現——資料只有這一個月、根本沒有上月可比，這句是 Gemini 自己補的，你答不出來。
 
 
-原因
-初稿「看起來合理」跟「數字正確可追溯」是兩件事。Gemini 在計算衍生數字時偶爾會出錯，或用不同口徑計算（例：含退貨 vs 不含退貨的成本率算法不同）。
+</p><p><strong>原因</strong></p><p>初稿「看起來合理」跟「數字正確可追溯」是兩件事。Gemini 在計算衍生數字時偶爾會出錯，或用不同口徑計算（例：含退貨 vs 不含退貨的成本率算法不同）。
 
 
-解法
-每條初稿數字，打開原始資料對一次。對不上的，用追溯確認 Prompt 問 Gemini 計算過程——能說清楚的留下，說不清楚的刪掉，不要因為「應該是對的」就放著。
+</p><p><strong>解法</strong></p><p>每條初稿數字，打開原始資料對一次。對不上的，用追溯確認 Prompt 問 Gemini 計算過程——能說清楚的留下，說不清楚的刪掉，不要因為「應該是對的」就放著。
 
 </p></section><section data-kind="重點"><p>03 格式不滿意但不知道可以改
 
-現象
-Gemini 生出來是條列格式，你需要表格，但不知道可以直接要求調整，花了 10 分鐘自己手動改 Word。
+</p><p><strong>現象</strong></p><p>Gemini 生出來是條列格式，你需要表格，但不知道可以直接要求調整，花了 10 分鐘自己手動改 Word。
 
 
-原因
-你以為 Gemini 只能「重新生成」，不知道可以在同一個對話裡直接要求格式調整。
+</p><p><strong>原因</strong></p><p>你以為 Gemini 只能「重新生成」，不知道可以在同一個對話裡直接要求格式調整。
 
 
-解法
-在同一個對話框繼續說你想要的格式。常用說法：「改成表格，欄位是：項目 / 數字 / 說明」「把 3 條改成 5 條，補充細節」「每條後面加一欄『下一步行動』」「語氣改短，每條壓縮到 20 字以內」。格式調整在同一個對話裡做，Gemini 知道你在調整剛才那份，不需要重貼資料。
+</p><p><strong>解法</strong></p><p>在同一個對話框繼續說你想要的格式。常用說法：「改成表格，欄位是：項目 / 數字 / 說明」「把 3 條改成 5 條，補充細節」「每條後面加一欄『下一步行動』」「語氣改短，每條壓縮到 20 字以內」。格式調整在同一個對話裡做，Gemini 知道你在調整剛才那份，不需要重貼資料。
 
 </p></section><p data-kind="眉標">(10)</p><h2>檢核題 2 條</h2><figure data-kind="互動" data-value="CH1-4.html#1"><div class="quiz-item">
 <div class="quiz-q">Q1（數字核實）：Gemini 幫你生出的初稿第 2 條寫「家電品項銷售金額 $420,000，超出預算 12%」。你打開原始 CSV，找到「家電」的銷售金額欄是 $420,000——找到了，沒問題。但「超出預算 12%」這個數字，你的 CSV 裡沒有「預算」欄位。下一步你怎麼辦？</div>

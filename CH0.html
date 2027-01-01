@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -631,7 +633,7 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <div class="outcome-item">完成 Gemini + Gemini Notebook（原名 NotebookLM） 帳號登入，知道介面上每個主要位置在哪裡</div>
 <div class="outcome-item">能用一句話說出兩工具核心差異：Gemini 沒資料會補充、Gemini Notebook 沒上傳就不答</div>
 <div class="outcome-item">對同一個問題各問一次，親眼觀察到答案不同，知道什麼時候用哪個工具</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>破題：從一個真實卡點開始</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">今天不講 AI 怎麼運作的原理，直接從工具操作切入。這 55 min 做三件事：確認兩個工具都打開得來、搞清楚差異在哪、同一個問題各問一次。給 AI 下指令時最常用的講法就三件：你要它扮演什麼角色、要它做什麼任務、要什麼格式的結果——這頁先有個印象就好，後面實際用到時再說。</p><p>業務副理小李用了兩週 Gemini，每次要問業績數字、或者找公司 SOP 的規定，他發現：</p><ul>
+</div></figure><p data-kind="眉標">(01)</p><h2>破題：從一個真實卡點開始</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">今天不講 AI 怎麼運作的原理，直接從工具操作切入。這 55 min 做三件事：確認兩個工具都打開得來、搞清楚差異在哪、同一個問題各問一次。給 AI 下指令時最常用的講法就三件：你要它扮演什麼角色、要它做什麼任務、要什麼格式的結果——這頁先有個印象就好，後面實際用到時再說。</p><p>業務副理小李用了兩週 Gemini，每次要問業績數字、或者找公司 SOP 的規定，他發現：</p><ul>
 <li>問 Gemini，答案聽起來很順，但他不確定數字是真的還是 AI 自己編的</li>
 <li>朋友叫他用 Gemini Notebook，他打開來一看，介面完全不同，不知道從哪裡開始</li>
 </ul><p>他卡在這裡。這 55 min 幫你解決這個卡點。</p><p data-kind="眉標">(02)</p><h2>環境確認：兩個工具都打開</h2><h3>Gemini 環境確認</h3><section data-kind="步驟" data-label="1"><h3>開啟 Gemini</h3><p>打開瀏覽器，網址輸入：gemini.google.com</p><p>用 Google 帳號登入（公司 Google Workspace 帳號或個人 Gmail 都可以）。</p><p><strong>如果公司帳號看到「無法使用此功能」</strong>：換個人 Gmail 帳號登入，今天先用個人帳號操作，確認工具用法後再跟公司資訊部確認授權。</p></section><section data-kind="步驟" data-label="2"><h3>介面三個位置記住就夠</h3><p>跟著做這四步，感受一下回應怎麼出現：</p><ol>
@@ -796,14 +798,14 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <p>判斷口訣：<strong>答案在你文件裡 → Gemini Notebook；要它生／改內容 → Gemini；既要你的資料、又要它幫你寫 → 兩者串接。</strong></p>
 </div>
 </details>
-</div></figure><p data-kind="導言">還不確定哪個工具？</p><p data-kind="導言">像整理會議紀錄、做工作彙報、在一堆文件裡找某條規定——這些行政、總務、各部門每天都在做的事，多半是「答案在自己文件裡」，先想到 Gemini Notebook。</p><p>給 AI 下指令時，辦公室最常用的講法就三件：<strong>角色 + 任務 + 格式</strong>（要它扮什麼身分、做什麼事、輸出成什麼樣子）。今天在 Gemini 裡就是這樣用，本課不細教，CH1-2 會用這個骨架示範。</p><p data-kind="眉標">(04)</p><h2>操作示範：同一個問題分問兩個工具</h2><p>下面用同一個問題，分別問 Gemini 和 Gemini Notebook，看兩邊的回答差在哪。</p><p><strong>問題</strong>：小李想知道「弄一下精選商行 12 月電商業績大概多少」。</p><h3>Demo A — 在 Gemini 問（沒有上傳任何資料）</h3><pre data-kind="複製">小李在 Gemini
+</div></figure><p data-kind="眉標">還不確定哪個工具？</p><p data-kind="導言">像整理會議紀錄、做工作彙報、在一堆文件裡找某條規定——這些行政、總務、各部門每天都在做的事，多半是「答案在自己文件裡」，先想到 Gemini Notebook。</p><p>給 AI 下指令時，辦公室最常用的講法就三件：<strong>角色 + 任務 + 格式</strong>（要它扮什麼身分、做什麼事、輸出成什麼樣子）。今天在 Gemini 裡就是這樣用，本課不細教，CH1-2 會用這個骨架示範。</p><p data-kind="眉標">(04)</p><h2>操作示範：同一個問題分問兩個工具</h2><p>下面用同一個問題，分別問 Gemini 和 Gemini Notebook，看兩邊的回答差在哪。</p><p><strong>問題</strong>：小李想知道「弄一下精選商行 12 月電商業績大概多少」。</p><h3>Demo A — 在 Gemini 問（沒有上傳任何資料）</h3><pre data-kind="複製">小李在 Gemini
     弄一下精選商行 12 月電商業績是多少？
-  </pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">依台灣中型電商產業平均水準，12 月（雙 12 + 年末檔期）通常是全年旺季，業績較 11 月成長 15–25%。</p><p data-kind="看到">若以一般中型電商月營收 200–500 萬計算，估計落在 <strong>230–625 萬</strong>區間。建議參考前三個月趨勢做更精確推估。</p><p data-kind="看到">注意：Gemini 沒有拿到弄一下精選商行的任何資料，但它還是給了一個「看起來合理」的數字。這不是它在說謊——它的設計就是要給有用的回答，所以它推估了。這就是你需要知道的風險。</p><h3>Demo B — 在 Gemini Notebook 問（沒有上傳任何 source）</h3><pre data-kind="複製">小李在 Gemini Notebook（CH0 練習 notebook，無 source）
+  </pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>依台灣中型電商產業平均水準，12 月（雙 12 + 年末檔期）通常是全年旺季，業績較 11 月成長 15–25%。</p><p>若以一般中型電商月營收 200–500 萬計算，估計落在 <strong>230–625 萬</strong>區間。建議參考前三個月趨勢做更精確推估。</p><p data-kind="看到">注意：Gemini 沒有拿到弄一下精選商行的任何資料，但它還是給了一個「看起來合理」的數字。這不是它在說謊——它的設計就是要給有用的回答，所以它推估了。這就是你需要知道的風險。</p></section><h3>Demo B — 在 Gemini Notebook 問（沒有上傳任何 source）</h3><pre data-kind="複製">小李在 Gemini Notebook（CH0 練習 notebook，無 source）
     弄一下精選商行 12 月電商業績是多少？
-  </pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">I'm unable to answer this question. I can only provide information that is directly supported by the sources in this notebook.</p><p data-kind="看到">Please add sources related to your query to get an answer.</p><p data-kind="看到">（中譯：我沒辦法回答——我只能依據這本筆記本裡的來源回答。請先加入和你問題相關的來源，才能得到答案。）</p><p data-kind="看到">Gemini Notebook 說「沒有來源，所以沒辦法回答」。這不是功能壞了——這是它設計上的保護：不讓你拿到沒有根據的答案。</p><h3>Demo C — 在 Gemini Notebook 上傳一份 source 後再問</h3><p>把一份文件丟進去，Gemini Notebook 就答得出來——而且每句都有出處。下載這份示範 SOP 跟著做：</p><p><a href="assets/datasets/sop-supplier-management.pdf">⬇ sop-supplier-management.pdf</a>（采蓁供應商管理 SOP，示範用）
+  </pre><section data-kind="看到"><p><strong>Gemini Notebook 大概會回</strong></p><p>I'm unable to answer this question. I can only provide information that is directly supported by the sources in this notebook.</p><p>Please add sources related to your query to get an answer.</p><p>（中譯：我沒辦法回答——我只能依據這本筆記本裡的來源回答。請先加入和你問題相關的來源，才能得到答案。）</p><p data-kind="看到">Gemini Notebook 說「沒有來源，所以沒辦法回答」。這不是功能壞了——這是它設計上的保護：不讓你拿到沒有根據的答案。</p></section><h3>Demo C — 在 Gemini Notebook 上傳一份 source 後再問</h3><p>把一份文件丟進去，Gemini Notebook 就答得出來——而且每句都有出處。下載這份示範 SOP 跟著做：</p><p><a href="assets/datasets/sop-supplier-management.pdf">⬇ sop-supplier-management.pdf</a>（采蓁供應商管理 SOP，示範用）
 </p><pre data-kind="複製">小李在 Gemini Notebook（已上傳 sop-supplier-management.pdf）
     供應商分級的標準是什麼？
-  </pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依供應商管理辦法，供應商分三級：A 級（年採購額 ≥ 300 萬，或關鍵、獨家、無替代來源料件）、B 級（50–300 萬）、C 級（&lt; 50 萬）。[1]</p><p data-kind="看到">這次有答案了，而且句尾的 [1] 點下去會跳回 SOP 第三條原文。差別就在這——<strong>同一個 Gemini Notebook，沒 source 拒答、有 source 給「查得到出處」的答案</strong>。用法就是：先餵資料，再問。</p><section data-kind="重點"><p>💡
+  </pre><section data-kind="看到"><p><strong>Gemini Notebook 大概會回</strong></p><p>依供應商管理辦法，供應商分三級：A 級（年採購額 ≥ 300 萬，或關鍵、獨家、無替代來源料件）、B 級（50–300 萬）、C 級（&lt; 50 萬）。[1]</p><p data-kind="看到">這次有答案了，而且句尾的 [1] 點下去會跳回 SOP 第三條原文。差別就在這——<strong>同一個 Gemini Notebook，沒 source 拒答、有 source 給「查得到出處」的答案</strong>。用法就是：先餵資料，再問。</p></section><section data-kind="重點"><p>💡
 
 <strong>同一個問題，兩種回應。哪個「對」？取決於你要什麼：</strong><br/>
       你要快速了解業界行情、生成初稿 → Gemini 回答的有用<br/>
@@ -811,7 +813,7 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
     
 </p></section><h3>那把同一份文件「上傳到 Gemini」問呢？——最隱蔽的坑</h3><p>很多人會想：那我把這份 SOP 直接上傳到 Gemini 問，不就好了？確實可以——Gemini 讀得了上傳的檔案，<strong>短而清楚的文件常常也答得不錯</strong>。正因為「常常有用」，這才是最隱蔽的坑。</p><pre data-kind="複製">小李在 Gemini（已上傳同一份 sop-supplier-management.pdf）
     供應商分級的標準是什麼？
-  </pre><p data-kind="看到">Gemini 大概會回</p><p data-kind="看到">供應商一般依年採購金額與重要性分級，常見做法是分成 A、B、C 三級：A 級為核心或高採購額供應商，需最嚴格的稽核與定期評鑑，B 級次之，C 級為一般供應商……</p><p data-kind="看到">答案讀起來很順、很有自信——但仔細看：<strong>沒有出處角標</strong>，講的還是「業界通常怎麼分」，不一定是你這份 SOP 第三條寫的門檻。你沒辦法一眼確認它到底是<strong>讀了你的文件</strong>、還是<strong>用本來就會的常識補的</strong>。對照 Demo C 的 Gemini Notebook——有 [1] 能跳回原文——差別就在這裡。</p><p><strong>真正的風險：它「不讀你的文件、改用訓練資料」回答，而且不會告訴你。</strong>短文件它通常讀得對；但只要文件一長、某條規定跟業界慣例不同、或答案藏在後段，它就可能沒讀到、讀錯、或用常識補——你拿到的還是一個流暢有自信的答案，看不出哪裡不對。</p><section data-kind="重點"><p><strong>為什麼會這樣？</strong>理解這 4 點，就懂什麼時候不能只信上傳到 Gemini 的答案：<br/>
+  </pre><section data-kind="看到"><p><strong>Gemini 大概會回</strong></p><p>供應商一般依年採購金額與重要性分級，常見做法是分成 A、B、C 三級：A 級為核心或高採購額供應商，需最嚴格的稽核與定期評鑑，B 級次之，C 級為一般供應商……</p><p data-kind="看到">答案讀起來很順、很有自信——但仔細看：<strong>沒有出處角標</strong>，講的還是「業界通常怎麼分」，不一定是你這份 SOP 第三條寫的門檻。你沒辦法一眼確認它到底是<strong>讀了你的文件</strong>、還是<strong>用本來就會的常識補的</strong>。對照 Demo C 的 Gemini Notebook——有 [1] 能跳回原文——差別就在這裡。</p></section><p><strong>真正的風險：它「不讀你的文件、改用訓練資料」回答，而且不會告訴你。</strong>短文件它通常讀得對；但只要文件一長、某條規定跟業界慣例不同、或答案藏在後段，它就可能沒讀到、讀錯、或用常識補——你拿到的還是一個流暢有自信的答案，看不出哪裡不對。</p><section data-kind="重點"><p><strong>為什麼會這樣？</strong>理解這 4 點，就懂什麼時候不能只信上傳到 Gemini 的答案：<br/>
   ① <strong>它的本質是「生成」不是「查詢」</strong>——目標是產出一個通順合理的答案，不是「在你的文件裡找出處」。<br/>
   ② <strong>常見主題上，訓練資料的訊號比你的文件更強</strong>——遇到它「本來就很會」的常識題，容易直接套記憶裡的通則，蓋過你那份文件。<br/>
   ③ <strong>沒有強制接地</strong>——它沒有「只能用這份文件」的硬規則（Gemini Notebook 才有），你的文件只是它眾多參考之一。<br/>
@@ -823,7 +825,7 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 
 
 
-</p><p data-kind="眉標">(05)</p><h2>動手練習：每人試一次</h2><p>想一個你上週工作中真的有的問題（例：「我們這個月業績達成率是多少」「採購的付款條件是幾天」「我們的請假流程是什麼」）。</p><section data-kind="步驟" data-label="1"><h3>在 Gemini 問一次</h3><p>截圖或記下它給的答案。</p></section><section data-kind="步驟" data-label="2"><h3>在 Gemini Notebook 問同一個問題</h3><p>在沒上傳任何文件的狀態下問。記下它的回應。</p></section><section data-kind="步驟" data-label="3"><h3>觀察一件事</h3><p>Gemini 給了什麼？Gemini Notebook 說了什麼？哪個答案你比較能用？這不是對錯題，沒有標準答案。目的是親眼看到這兩個工具確實不一樣。</p></section><p data-kind="看到">做對長這樣</p><p data-kind="看到">你能講出一句「同一個問題，Gemini 給了___，Gemini Notebook 因為沒上傳文件所以說___」——填得出這兩個空格 = 練習過關。</p><p data-kind="看到">看到兩邊回應不一樣，就是今天要的結果。沒有標準答案，重點是親眼看到差異。</p><p data-kind="眉標">(06)</p><h2>免費版限制說明</h2><p>這些是免費版在哪裡會卡住。今天不需要全部記住，遇到再查。</p><h3>Gemini 免費版主要限制</h3><section data-kind="重點"><p><strong>token</strong>＝計算文字長度的單位，中文大約 2 個字 = 1 token。所以「32K token」差不多就是 16,000 個中文字、約 30 頁 A4。</p></section><table>
+</p><p data-kind="眉標">(05)</p><h2>動手練習：每人試一次</h2><p>想一個你上週工作中真的有的問題（例：「我們這個月業績達成率是多少」「採購的付款條件是幾天」「我們的請假流程是什麼」）。</p><section data-kind="步驟" data-label="1"><h3>在 Gemini 問一次</h3><p>截圖或記下它給的答案。</p></section><section data-kind="步驟" data-label="2"><h3>在 Gemini Notebook 問同一個問題</h3><p>在沒上傳任何文件的狀態下問。記下它的回應。</p></section><section data-kind="步驟" data-label="3"><h3>觀察一件事</h3><p>Gemini 給了什麼？Gemini Notebook 說了什麼？哪個答案你比較能用？這不是對錯題，沒有標準答案。目的是親眼看到這兩個工具確實不一樣。</p></section><section data-kind="看到"><p><strong>做對長這樣</strong></p><p>你能講出一句「同一個問題，Gemini 給了___，Gemini Notebook 因為沒上傳文件所以說___」——填得出這兩個空格 = 練習過關。</p><p data-kind="看到">看到兩邊回應不一樣，就是今天要的結果。沒有標準答案，重點是親眼看到差異。</p></section><p data-kind="眉標">(06)</p><h2>免費版限制說明</h2><p>這些是免費版在哪裡會卡住。今天不需要全部記住，遇到再查。</p><h3>Gemini 免費版主要限制</h3><section data-kind="重點"><p><strong>token</strong>＝計算文字長度的單位，中文大約 2 個字 = 1 token。所以「32K token」差不多就是 16,000 個中文字、約 30 頁 A4。</p></section><table>
 <thead>
 <tr>
 <th>限制</th>
@@ -869,24 +871,21 @@ figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top
 <li>Gemini 免費版（任一 Google 帳號，個人 Gmail 也可以）</li>
 <li>Gemini Notebook 免費版（用同一個 Google 帳號登入）</li>
 <li>上課前一週，先在公司電腦確認兩個都打得開；如果公司帳號被擋，先備好個人 Gmail</li>
-</ul><p data-kind="眉標">(08)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p>錯誤 1
-以為介面打不開代表工具壞了
+</ul><p data-kind="眉標">(08)</p><h2>常見錯誤 3 條</h2><section data-kind="重點"><p><strong>錯誤 1</strong></p><p>以為介面打不開代表工具壞了
 現象
 公司電腦用公司帳號打開 Gemini 或 Gemini Notebook，看到「無法使用此功能」或「此服務不適用於你的帳戶」，你以為是工具出問題。
 原因
 公司 Google Workspace 管理員可能未開放外部 AI 服務。這是公司政策問題，不是工具壞了。
 解法
 今天先用個人 Gmail 登入練習操作流程。確認工具用法後，再跟公司資訊部詢問授權方式。課程全程可以用個人帳號，不影響學習。
-</p></section><section data-kind="重點"><p>錯誤 2
-以為 Gemini Notebook 不能回答是因為 AI 不夠聰明
+</p></section><section data-kind="重點"><p><strong>錯誤 2</strong></p><p>以為 Gemini Notebook 不能回答是因為 AI 不夠聰明
 現象
 在 Gemini Notebook 沒有上傳任何文件就問問題，看到「無法回答」，以為 Gemini Notebook 比 Gemini 差，不好用。
 原因
 Gemini Notebook 設計上就是「只根據你上傳的文件回答」。沒有文件不是功能限制，是它的設計核心——目的是讓你不會拿到沒有根據的答案。
 解法
 認清這兩個工具是不同設計哲學，不是好不好的問題。上傳文件後，Gemini Notebook 會有引用標記，這是 Gemini 給不了的東西。CH1-1 上傳文件後就會看到差異。
-</p></section><section data-kind="重點"><p>錯誤 3
-用手機打開工具
+</p></section><section data-kind="重點"><p><strong>錯誤 3</strong></p><p>用手機打開工具
 現象
 你用手機打開 Gemini 或 Gemini Notebook。手機版介面和電腦版差很多，上傳文件不順，Gemini Notebook 的來源側欄預設收起來找不到。
 原因

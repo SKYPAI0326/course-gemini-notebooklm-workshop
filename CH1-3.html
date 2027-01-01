@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -657,7 +659,7 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
 <div class="outcome-item"><strong>能在 Gemini Notebook 建立個人知識庫</strong>，上傳 3-5 份工作文件並命名 notebook</div>
 <div class="outcome-item"><strong>能問 5 個實際工作問題</strong>，得到有引用標記的回答</div>
 <div class="outcome-item"><strong>每條回答都能點引用標記</strong>確認對回到原文段落</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>破題</h2><p data-kind="導言">開場問題</p><p data-kind="導言">你手上有哪些工作文件，每次查的時候要翻老半天？不需要舉手，自己想一個就好。</p><p>5 部門都有這個問題：</p><table>
+</div></figure><p data-kind="眉標">(01)</p><h2>破題</h2><p data-kind="眉標">開場問題</p><p data-kind="導言">你手上有哪些工作文件，每次查的時候要翻老半天？不需要舉手，自己想一個就好。</p><p>5 部門都有這個問題：</p><table>
 <thead>
 <tr><th>部門</th><th>卡住的事</th></tr>
 </thead>
@@ -729,7 +731,7 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
       中文文件無問題，但斷行很多的舊格式 Word 偶爾解析會稍差。<br/>
       每份文件上傳後稍等幾秒，出現在來源列表才算成功。
     
-</p></section><h3>步驟三：先示範問 4 題（3 題查單檔 + 1 題跨文件綜合）</h3><p>文件上傳好，直接在畫面正中央的 <strong>對話欄</strong>（輸入框在最下方）打字問問題。這裡先帶你看 4 題怎麼問、怎麼確認引用（前 3 題查單一文件、第 4 題跨文件綜合）；<strong>等下換你動手時，自己問滿 5 題，其中至少 1 題要像第 4 題那樣跨文件綜合</strong>。</p><pre data-kind="複製">怡君在 Gemini Notebook（電商部_操作規範與促銷紀錄_2026）問題一：促銷頁面上架前，審核流程的最後一關是誰負責？</pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依照商品上架審核流程（上架審核流程_v3.pdf），最後一關審核由<strong>電商部主管</strong>簽核，確認促銷定價與活動頁設計符合規定後，才可交給技術組執行上架。[1]</p><p data-kind="看到">若主管不在場，代理簽核人為電商部副理。[1]</p><p data-kind="看到">右上角的 [1] 是引用標記，點下去會跳到原文段落。這就是「有引用、能查證」的用法。</p><p><strong>重點動作</strong>：點 [1] 引用標記，確認跳到原文的「最後一關審核」那段。<strong>每次用都要養成這個習慣</strong>——這是讓你不會拿到錯誤答案又不知道的關鍵步驟。</p><figure><img alt="對話回答裡的引用標記，點下去會跳出對應的原文來源" src="assets/screenshots/notebooklm-citation.png"/><figcaption>對話（Chat）回答裡，答案文字旁的小數字就是引用標記。點引用標記會跳出對應的原文來源，讓你核對這句答案出自哪份文件的哪一段。</figcaption></figure><pre data-kind="複製">怡君繼續問問題二：素材交稿的截止時間規定是幾天前？</pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依素材規格說明（素材規格_2026.pdf），素材交稿截止時間為<strong>上架前 3 個工作日</strong>，逾期將順延該檔期上架時間。[2]</p><p data-kind="看到">「上架前 3 個工作日」這個數字有引用 [2]，點下去就跳回原文那一行。</p><pre data-kind="複製">怡君繼續問問題三：去年下半年哪個促銷檔期的社群成效最好？雙十一的主打文案是哪一句？</pre><p data-kind="看到">Gemini Notebook 大概會回</p><p data-kind="看到">依 2025 年下半年促銷檔期總結報告（2025H2_促銷總結.pdf），<strong>雙十一</strong>檔期的社群觸及最高（132 萬），轉換率 4.6% 也是全檔最高，整體成效超標。[3]</p><p data-kind="看到">依社群活動文案庫（社群文案庫_2025.pdf），雙十一的主打文案為「一年一度 囤貨就趁現在」。[4]</p><p data-kind="看到">Gemini Notebook 每次輸出略有差異，但重點是數字和文案都有引用位置（[3] 來自成效報告、[4] 來自文案庫）。實際答案取決於你上傳的文件內容。</p><pre data-kind="複製">怡君問一題「單一文件答不出來」的問題四（綜合）：下週要上一檔雙十一促銷，從素材交稿到正式上架，我要趕的時程、要過的關卡有哪些？</pre><p data-kind="看到">Gemini Notebook 大概會回（同時撈好幾份文件）</p><p data-kind="看到">整理你雙十一上架的時程與關卡：</p><p data-kind="看到">· <strong>素材</strong>：上架前 <strong>3 個工作日</strong>要完成交稿，逾期會順延上架。[1]（素材規格_2026.pdf）</p><p data-kind="看到">· <strong>審核</strong>：上架前要過<strong>三關簽核</strong>——① 企劃組長內容初審 → ② 行銷主任覆核售價與毛利（毛利率不得低於 18%）→ ③ 電商部主管簽核。[2]（促銷SOP_2026.pdf）</p><p data-kind="看到">· <strong>上架後</strong>：正式上架後 <strong>30 分鐘內</strong>完成前台檢查（連結、價格、加入購物車）。[2]</p><p data-kind="看到"><strong>看清楚這題跟前三題哪裡不一樣</strong>：一個問題，Gemini Notebook 從<strong>兩份不同文件</strong>撈資料、幫你拼成一條完整時程——交稿天數來自〔素材規格〕[1]、審核關卡來自〔促銷SOP〕[2]，而且每條都標出處。<strong>這就是「知識庫」贏過「查單一文件」的地方</strong>：散在好幾份文件的規定，你問一次它就幫你整合、還能逐條回去查證。CH1-1 只有一份文件，問不出這種跨文件的答案。</p><p><strong>示範重點</strong>：前 3 題是「查一份文件」（CH1-1 教過的基本功）；第 4 題是「<strong>跨多份文件綜合</strong>」——這才是建知識庫的真正理由。四題全部有引用、全部對得回原文。<strong>等下換你動手：問滿 5 題，其中至少 1 題要像第 4 題那樣「單一文件答不出來、得綜合 2 份以上」的。</strong></p><p data-kind="眉標">(04)</p><h2>動手</h2><p>換你建立自己部門的個人知識庫。</p><p><strong>準備材料</strong>：</p><ul>
+</p></section><h3>步驟三：先示範問 4 題（3 題查單檔 + 1 題跨文件綜合）</h3><p>文件上傳好，直接在畫面正中央的 <strong>對話欄</strong>（輸入框在最下方）打字問問題。這裡先帶你看 4 題怎麼問、怎麼確認引用（前 3 題查單一文件、第 4 題跨文件綜合）；<strong>等下換你動手時，自己問滿 5 題，其中至少 1 題要像第 4 題那樣跨文件綜合</strong>。</p><pre data-kind="複製">怡君在 Gemini Notebook（電商部_操作規範與促銷紀錄_2026）問題一：促銷頁面上架前，審核流程的最後一關是誰負責？</pre><section data-kind="看到"><p><strong>Gemini Notebook 大概會回</strong></p><p>依照商品上架審核流程（上架審核流程_v3.pdf），最後一關審核由<strong>電商部主管</strong>簽核，確認促銷定價與活動頁設計符合規定後，才可交給技術組執行上架。[1]</p><p>若主管不在場，代理簽核人為電商部副理。[1]</p><p data-kind="看到">右上角的 [1] 是引用標記，點下去會跳到原文段落。這就是「有引用、能查證」的用法。</p></section><p><strong>重點動作</strong>：點 [1] 引用標記，確認跳到原文的「最後一關審核」那段。<strong>每次用都要養成這個習慣</strong>——這是讓你不會拿到錯誤答案又不知道的關鍵步驟。</p><figure><img alt="對話回答裡的引用標記，點下去會跳出對應的原文來源" src="assets/screenshots/notebooklm-citation.png"/><figcaption>對話（Chat）回答裡，答案文字旁的小數字就是引用標記。點引用標記會跳出對應的原文來源，讓你核對這句答案出自哪份文件的哪一段。</figcaption></figure><pre data-kind="複製">怡君繼續問問題二：素材交稿的截止時間規定是幾天前？</pre><section data-kind="看到"><p><strong>Gemini Notebook 大概會回</strong></p><p>依素材規格說明（素材規格_2026.pdf），素材交稿截止時間為<strong>上架前 3 個工作日</strong>，逾期將順延該檔期上架時間。[2]</p><p data-kind="看到">「上架前 3 個工作日」這個數字有引用 [2]，點下去就跳回原文那一行。</p></section><pre data-kind="複製">怡君繼續問問題三：去年下半年哪個促銷檔期的社群成效最好？雙十一的主打文案是哪一句？</pre><section data-kind="看到"><p><strong>Gemini Notebook 大概會回</strong></p><p>依 2025 年下半年促銷檔期總結報告（2025H2_促銷總結.pdf），<strong>雙十一</strong>檔期的社群觸及最高（132 萬），轉換率 4.6% 也是全檔最高，整體成效超標。[3]</p><p>依社群活動文案庫（社群文案庫_2025.pdf），雙十一的主打文案為「一年一度 囤貨就趁現在」。[4]</p><p data-kind="看到">Gemini Notebook 每次輸出略有差異，但重點是數字和文案都有引用位置（[3] 來自成效報告、[4] 來自文案庫）。實際答案取決於你上傳的文件內容。</p></section><pre data-kind="複製">怡君問一題「單一文件答不出來」的問題四（綜合）：下週要上一檔雙十一促銷，從素材交稿到正式上架，我要趕的時程、要過的關卡有哪些？</pre><section data-kind="看到"><p data-kind="看到">Gemini Notebook 大概會回（同時撈好幾份文件）</p><p>整理你雙十一上架的時程與關卡：</p><p>· <strong>素材</strong>：上架前 <strong>3 個工作日</strong>要完成交稿，逾期會順延上架。[1]（素材規格_2026.pdf）</p><p>· <strong>審核</strong>：上架前要過<strong>三關簽核</strong>——① 企劃組長內容初審 → ② 行銷主任覆核售價與毛利（毛利率不得低於 18%）→ ③ 電商部主管簽核。[2]（促銷SOP_2026.pdf）</p><p>· <strong>上架後</strong>：正式上架後 <strong>30 分鐘內</strong>完成前台檢查（連結、價格、加入購物車）。[2]</p><p data-kind="看到"><strong>看清楚這題跟前三題哪裡不一樣</strong>：一個問題，Gemini Notebook 從<strong>兩份不同文件</strong>撈資料、幫你拼成一條完整時程——交稿天數來自〔素材規格〕[1]、審核關卡來自〔促銷SOP〕[2]，而且每條都標出處。<strong>這就是「知識庫」贏過「查單一文件」的地方</strong>：散在好幾份文件的規定，你問一次它就幫你整合、還能逐條回去查證。CH1-1 只有一份文件，問不出這種跨文件的答案。</p></section><p><strong>示範重點</strong>：前 3 題是「查一份文件」（CH1-1 教過的基本功）；第 4 題是「<strong>跨多份文件綜合</strong>」——這才是建知識庫的真正理由。四題全部有引用、全部對得回原文。<strong>等下換你動手：問滿 5 題，其中至少 1 題要像第 4 題那樣「單一文件答不出來、得綜合 2 份以上」的。</strong></p><p data-kind="眉標">(04)</p><h2>動手</h2><p>換你建立自己部門的個人知識庫。</p><p><strong>準備材料</strong>：</p><ul>
 <li><strong>主要用</strong>：用課程提供的部門演練文件（挑你的部門那組，下方可下載）</li>
 <li><strong>自備為備案</strong>：若想用自己部門的常用工作文件（課前提醒已說明），也可替代</li>
 </ul><h3>上傳前先做這 3 件</h3><p>回家用不起來，常常不是不會問，是<strong>素材太亂</strong>——檔名看不懂、什麼都塞同一個 notebook、上傳完不知道要問什麼。先把這 3 件做好（每件都有具體做法）：</p><section data-kind="步驟" data-label="1"><h3>檔名講人話</h3><p>把「掃描檔(3).pdf」改成「請假規定_2026.pdf」這種看一眼就懂的名字。之後引用來源跳出檔名，你才認得是哪一份。</p></section><section data-kind="步驟" data-label="2"><h3>一個 notebook 一個主題</h3><p>別把財務、倉儲、客戶資料全塞一個。一個主題開一個 notebook，查的時候引用來源才不會混在一起。</p></section><section data-kind="步驟" data-label="3"><h3>先想好你要問什麼</h3><p>上傳前先列 2–3 個你最常查的問題（例：請假要幾天前？報銷上限多少？）。上傳完馬上拿這幾題驗證它查不查得到。</p></section><p><strong>換你做一次</strong>：填好下面的規劃，然後<strong>照你填的第 1 個問題，實際在 Gemini Notebook 問一次</strong>，把回答裡的 1 句引用和它的檔名貼進最後一格——這樣你就確認了：你的知識庫真的查得到、而且答案有出處。</p><figure data-kind="示意"><div class="fill-card">
@@ -785,14 +787,13 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
       問不到答案 → 確認文件有成功列在來源欄位，再重問一次<br/>
       引用標記沒有出現 → 換一個問法（更具體，帶上文件裡可能出現的關鍵詞）
     
-</p></section><p data-kind="眉標">(05)</p><h2>驗收</h2><p>對照下方驗收清單，5 項打勾才算完成本單元：</p><p data-kind="看到">CH1-3 完成驗收（離場前確認）</p><p data-kind="看到">Notebook 已命名（部門 + 主題 + 年份格式）
-</p><p data-kind="看到">來源欄位有 3 份以上文件
-</p><p data-kind="看到">已問 5 個實際工作問題、得到有引用的回答
-</p><p data-kind="看到">至少 1 條引用標記點下去確認對回原文
-</p><p data-kind="看到">簡介文件試用過一次，看到自動整理的重點
+</p></section><p data-kind="眉標">(05)</p><h2>驗收</h2><p>對照下方驗收清單，5 項打勾才算完成本單元：</p><section data-kind="看到"><p><strong>CH1-3 完成驗收（離場前確認）</strong></p><p>Notebook 已命名（部門 + 主題 + 年份格式）
+</p><p>來源欄位有 3 份以上文件
+</p><p>已問 5 個實際工作問題、得到有引用的回答
+</p><p>至少 1 條引用標記點下去確認對回原文
+</p><p>簡介文件試用過一次，看到自動整理的重點
 
-
-</p><section data-kind="重點"><p>→
+</p></section><section data-kind="重點"><p>→
 <strong>跨單元銜接：</strong>這個 notebook 是 CH2-1 雙工具串接的起點。CH2-1 會用你剛建好的知識庫，用 Gemini Notebook 查出相關引用，再貼給 Gemini 整合成彙報段落。
 </p></section><p data-kind="眉標">(06)</p><h2>練習文件下載</h2><p><strong>需要的帳號</strong>：Gemini Notebook 免費版（Google 帳號登入即可）——用來建 notebook、上傳文件、查詢引用。課程提供全班統一的演練文件（下方可下載）；你也可以自備 3–5 份部門工作文件（PDF / Word / 純文字皆可）來練。</p><p><strong>課程提供的演練文件</strong>（電商示範版 4 份 + 其餘 4 部門各 3 份，共 16 份）——挑你部門的下載：</p><figure data-kind="示意"><div class="asset-grid">
 <div class="asset-row">
@@ -869,42 +870,33 @@ figure[data-kind="示意"] .fill-blank:empty::before,figure[data-kind="互動"] 
     
 </p></section><p data-kind="眉標">(07)</p><h2>常見錯誤 3 條（Common Pitfalls）</h2><section data-kind="重點"><p>01 上傳文件成功，但問問題查不到答案
 
-現象
-文件已出現在來源列表，問問題時 Gemini Notebook 回「這份筆記本裡沒有找到相關資訊」，或給一個沒有引用標記的回答。
+</p><p><strong>現象</strong></p><p>文件已出現在來源列表，問問題時 Gemini Notebook 回「這份筆記本裡沒有找到相關資訊」，或給一個沒有引用標記的回答。
 
 
-原因
-上傳的是掃描版 PDF（圖片存成 PDF 的那種），Gemini Notebook 無法讀取文字內容。或問的關鍵詞跟文件裡的用詞不一樣（文件寫「作業人員」，你問「負責人」）。也可能文件裡本來就沒有這個資訊。
+</p><p><strong>原因</strong></p><p>上傳的是掃描版 PDF（圖片存成 PDF 的那種），Gemini Notebook 無法讀取文字內容。或問的關鍵詞跟文件裡的用詞不一樣（文件寫「作業人員」，你問「負責人」）。也可能文件裡本來就沒有這個資訊。
 
 
-解法
-打開 PDF，試著用滑鼠選取文字。選不到就是掃描版，改用「複製的文字」方式上傳或先轉換格式。換一個關鍵詞再問，用文件裡可能出現的原始用語。若文件確實沒有這個資訊，Gemini Notebook 不會幫你猜。
+</p><p><strong>解法</strong></p><p>打開 PDF，試著用滑鼠選取文字。選不到就是掃描版，改用「複製的文字」方式上傳或先轉換格式。換一個關鍵詞再問，用文件裡可能出現的原始用語。若文件確實沒有這個資訊，Gemini Notebook 不會幫你猜。
 
 </p></section><section data-kind="重點"><p>02 拿到回答就直接用，沒有點引用確認
 
-現象
-Gemini Notebook 回「截止是 5 個工作天前」，你記下這個數字、沒有點引用確認。結果文件裡那段話的完整意思是「一般素材 5 個工作天前，影片類素材 8 個工作天前」，你只記到一半。
+</p><p><strong>現象</strong></p><p>Gemini Notebook 回「截止是 5 個工作天前」，你記下這個數字、沒有點引用確認。結果文件裡那段話的完整意思是「一般素材 5 個工作天前，影片類素材 8 個工作天前」，你只記到一半。
 
 
-原因
-Gemini Notebook 在摘要時可能只取部分資訊。有引用標記的才是「從你的文件裡找到的」，點下去才知道有沒有前後文、有沒有例外條款。
+</p><p><strong>原因</strong></p><p>Gemini Notebook 在摘要時可能只取部分資訊。有引用標記的才是「從你的文件裡找到的」，點下去才知道有沒有前後文、有沒有例外條款。
 
 
-解法
-<strong>每條重要回答都點引用標記</strong>，特別是數字、截止時間、負責人這類需要精確的資訊。「看起來合理」不代表「原文就這樣寫」。這不是懷疑 Gemini Notebook，是讓自己的根據站得住腳。
+</p><p><strong>解法</strong></p><p><strong>每條重要回答都點引用標記</strong>，特別是數字、截止時間、負責人這類需要精確的資訊。「看起來合理」不代表「原文就這樣寫」。這不是懷疑 Gemini Notebook，是讓自己的根據站得住腳。
 
 </p></section><section data-kind="重點"><p>03 Notebook 塞太多不相關的文件
 
-現象
-你把能找到的文件全部上傳，一個筆記本放了 20 份文件，包含財務的、倉儲的、客戶個資的。結果問問題時引用來源混雜，一個問題回答裡引用了 4 份文件，不確定哪條才是自己部門的規定。
+</p><p><strong>現象</strong></p><p>你把能找到的文件全部上傳，一個筆記本放了 20 份文件，包含財務的、倉儲的、客戶個資的。結果問問題時引用來源混雜，一個問題回答裡引用了 4 份文件，不確定哪條才是自己部門的規定。
 
 
-原因
-「多就是好」的直覺在這裡反而造成查詢結果混亂。Gemini Notebook 會嘗試從所有來源裡找答案，來源越雜、回答越難判斷。
+</p><p><strong>原因</strong></p><p>「多就是好」的直覺在這裡反而造成查詢結果混亂。Gemini Notebook 會嘗試從所有來源裡找答案，來源越雜、回答越難判斷。
 
 
-解法
-<strong>一個 notebook 只放同一個主題的文件</strong>（例：只放採購規定，不混入業務規格）。若需要查不同主題，建多個 notebook 分開管理。上傳前先自問：「這份文件和這個 notebook 的主題有直接關係嗎？」答案是「有點關係」就先不放。
+</p><p><strong>解法</strong></p><p><strong>一個 notebook 只放同一個主題的文件</strong>（例：只放採購規定，不混入業務規格）。若需要查不同主題，建多個 notebook 分開管理。上傳前先自問：「這份文件和這個 notebook 的主題有直接關係嗎？」答案是「有點關係」就先不放。
 
 </p></section><p data-kind="眉標">(08)</p><h2>檢核題 2 條（Quiz）</h2><figure data-kind="示意"><div class="quiz-item">
 <div class="quiz-q">Q1（概念驗證）：以下哪幾份文件不適合上傳到 Gemini Notebook？（複選）</div>
